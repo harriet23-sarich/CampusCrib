@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | CampusCrib</title>
+
+    <style>
+
+        /* GENERAL STYLING */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #7E5867;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #263B35;
+        }
+
+        /* LOGIN CARD */
+        .login-container {
+            background: #CC9AA1;
+            width: 100%;
+            max-width: 450px;
+            padding: 45px 38px;
+            border-radius: 22px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.22);
+            border: 2px solid #312537;
+        }
+
+        /* CAMPUSCRIB BRAND */
+        .brand {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .brand h1 {
+            color: #3D4817;
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+        }
+
+        .brand span {
+            color: #7E5867;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #3D4817;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        /* FORM */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #3D4817;
+        }
+
+        /* INPUT FIELDS */
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            background: #FFD6A5;
+            border: 1px solid #D97745;
+            border-radius: 9px;
+            font-size: 14px;
+            color: #263B35;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input::placeholder {
+            color: #806B55;
+        }
+
+        input:focus {
+            border: 2px solid #064E3B;
+            box-shadow: 0 0 0 3px rgba(6, 78, 59, 0.12);
+        }
+
+        /* LOGIN BUTTON */
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 12px;
+            background:#7E5867;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #3D4817;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(6, 78, 59, 0.18);
+        }
+
+        /* NOTIFICATION MESSAGES */
+        .message {
+            background: #F8F1E7;
+            color: #312537;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #3D4817;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 480px) {
+
+            .login-container {
+                padding: 35px 24px;
+            }
+
+            .brand h1 {
+                font-size: 32px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- BRAND NAME -->
+        <div class="brand">
+            <h1>Campus<span>Crib</span></h1>
+        </div>
+
+        <p class="subtitle">
+            Find your perfect student accommodation.
+            Your next home starts here.
+        </p>
+
+        <!-- NOTIFICATION MESSAGES -->
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <!-- LOGIN FORM -->
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label for="username">Username</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+            </div>
+
+            <button type="submit">
+                Login to CampusCrib
+            </button>
+
+        </form>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            © 2026 CampusCrib. All rights reserved.
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+

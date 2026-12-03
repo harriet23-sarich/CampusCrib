@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Property | CampusCrib</title>
+
+
+<style>
+
+    /* GENERAL STYLING */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: #7E5867;
+        min-height: 100vh;
+        padding: 30px 20px;
+        color: #3D4817;
+    }
+
+
+    /* ============================= */
+    /* PAGE HEADER */
+    /* ============================= */
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .brand {
+        font-size: 32px;
+        font-weight: 800;
+        color: #3D4817;
+        letter-spacing: -1px;
+        margin-bottom: 8px;
+    }
+
+    .brand span {
+        color: #3D4817;
+    }
+
+    .page-header h2 {
+        color: #EEECE6;
+        font-size: 24px;
+        margin-bottom: 6px;
+    }
+
+    .page-header p {
+        color: #EEECE6;
+        font-size: 13px;
+    }
+
+
+    /* ============================= */
+    /* MAIN FORM CONTAINER */
+    /* ============================= */
+
+    .container {
+        max-width: 700px;
+        margin: auto;
+        background: #CC9AA1;
+        padding: 28px;
+        border-radius: 16px;
+        box-shadow: 0 12px 30px rgba(49, 37, 55, 0.22);
+        border: 2px solid #312537;
+    }
+
+
+    /* ============================= */
+    /* SECTION HEADINGS */
+    /* ============================= */
+
+    .section-title {
+        color: #3D4817;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 16px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #7E5867;
+    }
+
+    .section-description {
+        color: #3D4817;
+        font-size: 13px;
+        margin-bottom: 18px;
+    }
+
+
+    /* ============================= */
+    /* DJANGO FORM FIELDS */
+    /* ============================= */
+
+    form p {
+        margin-bottom: 15px;
+    }
+
+    form p label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        color: #3D4817;
+        margin-bottom: 6px;
+    }
+
+    input:not([type="checkbox"]),
+    select,
+    textarea {
+        width: 100%;
+        padding: 11px 12px;
+        background: #E8F0FE;
+        border: 1.5px solid #7E5867;
+        border-radius: 8px;
+        font-size: 13px;
+        color: #312537;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+        border-color: #312537;
+        box-shadow: 0 0 0 3px rgba(49, 37, 55, 0.12);
+    }
+
+    textarea {
+        min-height: 105px;
+        resize: vertical;
+    }
+
+    input[type="checkbox"] {
+        accent-color: #7E5867;
+        width: 16px;
+        height: 16px;
+        vertical-align: middle;
+    }
+
+
+    /* ============================= */
+    /* FILE UPLOAD SECTIONS */
+    /* ============================= */
+
+    .upload-section {
+        background: #EEECE6;
+        padding: 20px;
+        border-radius: 11px;
+        margin-top: 20px;
+        border: 1px solid #7E5867;
+    }
+
+    .upload-section h3 {
+        color: #3D4817;
+        font-size: 16px;
+        margin-bottom: 6px;
+    }
+
+    .upload-section p {
+        color: #7E5867;
+        font-size: 12px;
+        margin-bottom: 12px;
+    }
+
+    .upload-section input[type="file"] {
+        width: 100%;
+        padding: 10px;
+        background: #E8F0FE;
+        border: 1px dashed #7E5867;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 12px;
+    }
+
+
+    /* ============================= */
+    /* NOTIFICATION MESSAGES */
+    /* ============================= */
+
+    .message {
+        background: #EEECE6;
+        color: #3D4817;
+        padding: 12px;
+        border-left: 4px solid #7E5867;
+        border-radius: 7px;
+        margin-bottom: 17px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+
+    /* ============================= */
+    /* SUBMIT BUTTON */
+    /* ============================= */
+
+    button {
+        width: 100%;
+        padding: 13px;
+        margin-top: 22px;
+        background: #7E5867;
+        color: #FFFFFF;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #3D4817;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(49, 37, 55, 0.18);
+    }
+
+
+    /* ============================= */
+    /* FOOTER */
+    /* ============================= */
+
+    .footer {
+        text-align: center;
+        color: #EEECE6;
+        margin-top: 25px;
+        font-size: 11px;
+    }
+
+
+    /* ============================= */
+    /* TABLET */
+    /* ============================= */
+
+    @media (max-width: 750px) {
+
+        .container {
+            max-width: 600px;
+        }
+
+    }
+
+
+    /* ============================= */
+    /* MOBILE */
+    /* ============================= */
+
+    @media (max-width: 600px) {
+
+        body {
+            padding: 22px 12px;
+        }
+
+        .container {
+            width: 100%;
+            padding: 22px 17px;
+            border-radius: 13px;
+        }
+
+        .brand {
+            font-size: 29px;
+        }
+
+        .page-header h2 {
+            font-size: 21px;
+        }
+
+        .upload-section {
+            padding: 16px;
+        }
+
+        input:not([type="checkbox"]),
+        select,
+        textarea {
+            font-size: 13px;
+        }
+
+    }
+
+</style>
+
+</head>
+
+<body>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+
+        <div class="brand">
+            Campus<span>Crib</span>
+        </div>
+
+        <h2>List Your Property</h2>
+
+        <p>
+            Give students a place they can proudly call home.
+        </p>
+
+    </div>
+
+
+    <!-- PROPERTY FORM -->
+    <div class="container">
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+
+        <h3 class="section-title">
+            Property Information
+        </h3>
+
+        <p class="section-description">
+            Fill in the details below to advertise your accommodation.
+        </p>
+
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+
+            <!-- PROPERTY PHOTOS -->
+            <div class="upload-section">
+
+                <h3>Property Photos</h3>
+
+                <p>
+                    Upload clear photos of the rooms and other facilities.
+                    You can select multiple photos.
+                </p>
+
+                <input
+                    type="file"
+                    name="images"
+                    accept="image/*"
+                    multiple
+                >
+
+            </div>
+
+
+            <!-- PROPERTY VIDEOS -->
+            <div class="upload-section">
+
+                <h3>Property Videos</h3>
+
+                <p>
+                    Upload videos that help students explore the accommodation.
+                    You can select multiple videos.
+                </p>
+
+                <input
+                    type="file"
+                    name="videos"
+                    accept="video/*"
+                    multiple
+                >
+
+            </div>
+
+
+            <!-- SUBMIT BUTTON -->
+            <button type="submit">
+                + Add Property
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <div class="footer">
+
+        © 2026 CampusCrib. All rights reserved.
+
+    </div>
+
+</body>
+
+</html>
+

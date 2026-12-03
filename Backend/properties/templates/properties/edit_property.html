@@ -1,0 +1,717 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Edit Property | CampusCrib</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #7E5867;
+            min-height: 100vh;
+            padding: 30px 20px;
+            color: #312537;
+        }
+
+        .page {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .brand {
+            font-size: 32px;
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-bottom: 6px;
+        }
+
+        .brand span {
+            color: #CC9AA1;
+        }
+
+        .page-header h2 {
+            color: #FFFFFF;
+            font-size: 23px;
+            margin-bottom: 5px;
+        }
+
+        .page-header p {
+            color: #E8DDE0;
+            font-size: 12px;
+        }
+
+        .container {
+            background: #CC9AA1;
+            border-radius: 16px;
+            padding: 28px;
+            border: 2px solid #312537;
+            box-shadow: 0 12px 30px rgba(49, 37, 55, 0.22);
+        }
+
+        .property-name {
+            background: #312537;
+            color: #FFFFFF;
+            padding: 13px 16px;
+            border-radius: 9px;
+            margin-bottom: 22px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .property-name span {
+            color: #CC9AA1;
+        }
+
+        .message {
+            background: #EEECE6;
+            color: #3D4817;
+            padding: 12px;
+            border-left: 4px solid #3D4817;
+            border-radius: 7px;
+            margin-bottom: 17px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(49, 37, 55, 0.18);
+        }
+
+        .section:first-of-type {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+        }
+
+        .section-title {
+            color: #312537;
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .section-description {
+            color: #7E5867;
+            font-size: 11px;
+            margin-bottom: 15px;
+        }
+
+        form p {
+            margin-bottom: 15px;
+        }
+
+        form p label {
+            display: block;
+            color: #3D4817;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        input:not([type="checkbox"]):not([type="file"]),
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px 12px;
+            background: #EEECE6;
+            border: 1.5px solid #7E5867;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            color: #312537;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #312537;
+            box-shadow: 0 0 0 3px rgba(49, 37, 55, 0.12);
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: #3D4817;
+            vertical-align: middle;
+        }
+
+        .upload-box {
+            background: #EEECE6;
+            border: 1.5px dashed #7E5867;
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 15px;
+        }
+
+        .upload-label {
+            display: block;
+            color: #3D4817;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .file-input {
+            width: 100%;
+            padding: 10px;
+            font-family: inherit;
+            font-size: 12px;
+            color: #312537;
+        }
+
+        .upload-note {
+            color: #7E5867;
+            font-size: 10px;
+            margin-top: 7px;
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .media-card {
+            background: #EEECE6;
+            border: 1px solid #7E5867;
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .media-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 7px;
+            display: block;
+        }
+
+        .video-preview {
+            width: 100%;
+            height: 150px;
+            border-radius: 7px;
+            background: #312537;
+            display: block;
+        }
+
+        .media-name {
+            color: #7E5867;
+            font-size: 10px;
+            margin: 8px 0;
+            word-break: break-word;
+        }
+
+        .delete-button {
+            width: 100%;
+            padding: 8px;
+            border: none;
+            border-radius: 7px;
+            background: #312537;
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .delete-button:hover {
+            background: #7E5867;
+        }
+
+        .empty-media {
+            background: #EEECE6;
+            border: 1px dashed #7E5867;
+            border-radius: 9px;
+            padding: 18px;
+            text-align: center;
+            color: #7E5867;
+            font-size: 11px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            text-align: center;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .save-button {
+            background: #7E5867;
+            color: #FFFFFF;
+        }
+
+        .save-button:hover {
+            background: #312537;
+        }
+
+        .cancel-button {
+            background: #312537;
+            color: #FFFFFF;
+        }
+
+        .cancel-button:hover {
+            background: #3D4817;
+        }
+
+        footer {
+            text-align: center;
+            color: #E8DDE0;
+            margin-top: 22px;
+            font-size: 10px;
+        }
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            .container {
+                padding: 20px 16px;
+            }
+
+            .brand {
+                font-size: 28px;
+            }
+
+            .media-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 450px) {
+
+            .media-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+
+    <div class="page-header">
+
+        <div class="brand">
+            Campus<span>Crib</span>
+        </div>
+
+        <h2>
+            Edit Property
+        </h2>
+
+        <p>
+            Update your property details, photos and videos.
+        </p>
+
+    </div>
+
+
+    <div class="container">
+
+
+        <div class="property-name">
+
+            Editing:
+
+            <span>
+                {{ property.title }}
+            </span>
+
+        </div>
+
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            {% csrf_token %}
+
+
+            <!-- PROPERTY DETAILS -->
+
+            <div class="section">
+
+                <div class="section-title">
+                    Property Details
+                </div>
+
+                <div class="section-description">
+                    Update the information about this property.
+                </div>
+
+                {{ form.as_p }}
+
+            </div>
+
+
+            <!-- PHOTOS -->
+
+            <div class="section">
+
+                <div class="section-title">
+                    Property Photos
+                </div>
+
+                <div class="section-description">
+                    Add more photos or remove existing photos.
+                </div>
+
+
+                {% if property.images.all %}
+
+                    <div class="media-grid">
+
+                        {% for image in property.images.all %}
+
+                            <div class="media-card">
+
+                                <img
+                                    src="{{ image.image.url }}"
+                                    alt="Property photo"
+                                >
+
+                                <div class="media-name">
+                                    {{ image.image.name }}
+                                </div>
+
+                                <button
+    type="button"
+    class="delete-button"
+    data-url="{% url 'delete_property_image' image.id %}"
+    onclick="deleteMedia(this.dataset.url, 'photo')"
+>
+    Delete Photo
+</button>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-media">
+                        No photos have been uploaded yet.
+                    </div>
+
+                {% endif %}
+
+
+                <div class="upload-box">
+
+                    <label
+                        for="images"
+                        class="upload-label"
+                    >
+                        Add More Photos
+                    </label>
+
+                    <input
+                        type="file"
+                        id="images"
+                        name="images"
+                        class="file-input"
+                        accept="image/*"
+                        multiple
+                    >
+
+                    <div class="upload-note">
+                        You can select multiple photos at once.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- VIDEOS -->
+
+            <div class="section">
+
+                <div class="section-title">
+                    Property Videos
+                </div>
+
+                <div class="section-description">
+                    Add more videos or remove existing videos.
+                </div>
+
+
+                {% if property.videos.all %}
+
+                    <div class="media-grid">
+
+                        {% for video in property.videos.all %}
+
+                            <div class="media-card">
+
+                                <video
+                                    class="video-preview"
+                                    controls
+                                >
+
+                                    <source
+                                        src="{{ video.video.url }}"
+                                        type="video/mp4"
+                                    >
+
+                                    Your browser does not support video playback.
+
+                                </video>
+
+                                <div class="media-name">
+                                    {{ video.video.name }}
+                                </div>
+
+                               <button
+    type="button"
+    class="delete-button"
+    data-url="{% url 'delete_property_video' video.id %}"
+    onclick="deleteMedia(this.dataset.url, 'video')"
+>
+    Delete Video
+</button>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-media">
+                        No videos have been uploaded yet.
+                    </div>
+
+                {% endif %}
+
+
+                <div class="upload-box">
+
+                    <label
+                        for="videos"
+                        class="upload-label"
+                    >
+                        Add More Videos
+                    </label>
+
+                    <input
+                        type="file"
+                        id="videos"
+                        name="videos"
+                        class="file-input"
+                        accept="video/*"
+                        multiple
+                    >
+
+                    <div class="upload-note">
+                        You can select multiple videos at once.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="actions">
+
+                <a
+                    href="{% url 'landlord_dashboard' %}"
+                    class="button cancel-button"
+                >
+                    ← Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="button save-button"
+                >
+                    Save Changes
+                </button>
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+    <footer>
+        CampusCrib &copy; 2026 — Student Accommodation Made Easier
+    </footer>
+
+
+</div>
+
+
+<script>
+
+    function deleteMedia(url, mediaType) {
+
+        let message;
+
+        if (mediaType === 'photo') {
+            message = 'Are you sure you want to delete this photo?';
+        } else {
+            message = 'Are you sure you want to delete this video?';
+        }
+
+        if (!confirm(message)) {
+            return;
+        }
+
+        fetch(url, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken'),
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+
+            if (data.success) {
+
+                window.location.reload();
+
+            } else {
+
+                alert(data.message);
+
+            }
+
+        })
+        .catch(error => {
+
+            console.error(error);
+
+            alert('Something went wrong. Please try again.');
+
+        });
+
+    }
+
+
+    function getCookie(name) {
+
+        let cookieValue = null;
+
+        if (document.cookie && document.cookie !== '') {
+
+            const cookies = document.cookie.split(';');
+
+            for (let i = 0; i < cookies.length; i++) {
+
+                const cookies = document.cookie.split(';');
+
+                for (let i = 0; i < cookies.length; i++) {
+
+                    const cookie = cookies[i].trim();
+
+                    if (
+                        cookie.substring(
+                            0,
+                            name.length + 1
+                        ) === name + '='
+                    ) {
+
+                        cookieValue = decodeURIComponent(
+                            cookie.substring(name.length + 1)
+                        );
+
+                        break;
+
+                    }
+
+                }
+
+            }
+
+        }
+
+        return cookieValue;
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

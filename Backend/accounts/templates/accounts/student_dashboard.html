@@ -1,0 +1,699 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Student Dashboard | CampusCrib</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'accounts/css/styles.css' %}"
+    >
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- =========================
+             SIDEBAR
+        ========================== -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                <h1>
+                    Campus<span>Crib</span>
+                </h1>
+
+                <p>
+                    Student Accommodation
+                </p>
+
+            </div>
+
+
+            <nav class="nav">
+
+                <div class="nav-title">
+                    MENU
+                </div>
+
+
+                <a
+                    href="{% url 'student_dashboard' %}"
+                    class="active"
+                >
+                    <span class="nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
+
+
+                <a
+                    href="{% url 'browse_properties' %}"
+                >
+                    <span class="nav-icon">⌕</span>
+                    <span>Browse Properties</span>
+                </a>
+
+
+                <a href="{% url 'my_requests' %}" class="nav-link">
+                    <span class="nav-icon">▣</span>
+                    <span>My Requests</span>
+                </a>
+
+
+                <a href="#">
+                    <span class="nav-icon">♡</span>
+                    <span>Favorites</span>
+                </a>
+
+
+                <a href="#">
+                    <span class="nav-icon">♙</span>
+                    <span>My Profile</span>
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <div class="student-mini">
+
+                    <div class="avatar">
+
+                        {{ request.user.first_name|first|default:request.user.username|first|upper }}
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            {{ request.user.first_name|default:request.user.username }}
+                        </strong>
+
+                        <span>
+                            Student
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <a
+                    href="{% url 'logout' %}"
+                    class="logout"
+                >
+                    <span class="nav-icon">↪</span>
+                    Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =========================
+             MAIN CONTENT
+        ========================== -->
+
+        <main class="main">
+
+
+            <!-- =========================
+                 TOP BAR
+            ========================== -->
+
+            <div class="topbar">
+
+                <div>
+
+                    <div class="page-label">
+                        CAMPUSCRIB
+                    </div>
+
+                    <h2>
+                        Dashboard
+                    </h2>
+
+                </div>
+
+
+                <div class="profile-button">
+
+                    <div class="avatar">
+
+                        {{ request.user.first_name|first|default:request.user.username|first|upper }}
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            {{ request.user.first_name|default:request.user.username }}
+                        </strong>
+
+                        <span>
+                            Student
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 WELCOME SECTION
+            ========================== -->
+
+            <section class="welcome">
+
+                <div class="welcome-content">
+
+                    <span class="welcome-tag">
+                        WELCOME BACK
+                    </span>
+
+
+                    <h1>
+                        Hello,
+                        {{ request.user.first_name|default:request.user.username }}! 👋
+                    </h1>
+
+
+                    <p>
+                        Ready to find a place you'll love?
+                        Explore available properties and find
+                        accommodation that fits your needs.
+                    </p>
+
+
+                    <a
+                        href="{% url 'browse_properties' %}"
+                        class="explore-button"
+                    >
+                        Explore Properties
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 QUICK ACTIONS
+            ========================== -->
+
+            <section>
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            Quick Actions
+                        </h2>
+
+                        <p>
+                            Get started with CampusCrib
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="quick-actions">
+
+
+                    <!-- Browse Properties -->
+
+                    <a
+                        href="{% url 'browse_properties' %}"
+                        class="quick-card"
+                    >
+
+                        <div class="quick-icon">
+                            🔍
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                Browse Properties
+                            </h3>
+
+                            <p>
+                                Explore available student
+                                accommodation.
+                            </p>
+
+                        </div>
+
+
+                        <span>
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <!-- My Requests -->
+
+                    <a
+                        href="#"
+                        class="quick-card"
+                    >
+
+                        <div class="quick-icon">
+                            📋
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                My Requests
+                            </h3>
+
+                            <p>
+                                View and track your property requests.
+                            </p>
+
+                        </div>
+
+
+                        <span>
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <!-- Favorites -->
+
+                    <a
+                        href="#"
+                        class="quick-card"
+                    >
+
+                        <div class="quick-icon">
+                            ♡
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                Favorites
+                            </h3>
+
+                            <p>
+                                View properties you've saved.
+                            </p>
+
+                        </div>
+
+
+                        <span>
+                            →
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 STATISTICS
+            ========================== -->
+
+            <section>
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            Your Overview
+                        </h2>
+
+                        <p>
+                            A quick look at your CampusCrib activity.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stats">
+
+
+                    <!-- Available Properties -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            🏠
+                        </div>
+
+                        <div>
+
+                            <div class="stat-number">
+                                {{ available_properties_count }}
+                            </div>
+
+                            <div class="stat-label">
+                                Available Properties
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- My Requests -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            📋
+                        </div>
+
+                        <div>
+
+                            <div class="stat-number">
+                                {{ my_requests_count }}
+                            </div>
+
+                            <div class="stat-label">
+                                My Requests
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Pending Requests -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            ⏳
+                        </div>
+
+                        <div>
+
+                            <div class="stat-number">
+                                {{ pending_requests_count }}
+                            </div>
+
+                            <div class="stat-label">
+                                Pending Requests
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Accepted Requests -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            ✓
+                        </div>
+
+                        <div>
+
+                            <div class="stat-number">
+                                {{ accepted_requests_count }}
+                            </div>
+
+                            <div class="stat-label">
+                                Accepted Requests
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 AVAILABLE PROPERTIES
+            ========================== -->
+
+            <section>
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            Discover Properties
+                        </h2>
+
+                        <p>
+                            Explore some of the latest available
+                            accommodation.
+                        </p>
+
+                    </div>
+
+
+                    <a
+                        href="{% url 'browse_properties' %}"
+                        class="view-button"
+                    >
+                        View All
+                    </a>
+
+                </div>
+
+
+                <div class="properties">
+
+
+                    {% for property in properties %}
+
+                    <article class="property-card">
+
+
+                        <!-- Property Image -->
+
+                        <div class="property-image">
+
+                            <div class="available">
+                                Available
+                            </div>
+
+
+                            {% with image=property.images.first %}
+
+                                {% if image %}
+
+                                    <img
+                                        src="{{ image.image.url }}"
+                                        alt="{{ property.title }}"
+                                    >
+
+                                {% else %}
+
+                                    <div
+                                        style="
+                                            width: 100%;
+                                            height: 100%;
+                                            display: flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            background: #E7C98B;
+                                            font-size: 60px;
+                                        "
+                                    >
+                                        🏠
+                                    </div>
+
+                                {% endif %}
+
+                            {% endwith %}
+
+                        </div>
+
+
+                        <!-- Property Information -->
+
+                        <div class="property-info">
+
+                            <h3>
+                                {{ property.title }}
+                            </h3>
+
+
+                            <div class="location">
+                                📍 {{ property.location }}
+                            </div>
+
+
+                            <p>
+                                {{ property.get_house_type_display }}
+                            </p>
+
+
+                            {% if property.house_type == 'HOSTEL_ROOM' %}
+
+                                <p>
+                                    🛏 {{ property.number_of_beds }} beds
+                                </p>
+
+                            {% elif property.bedrooms > 0 %}
+
+                                <p>
+                                    🛏 {{ property.bedrooms }}
+                                    bedroom{{ property.bedrooms|pluralize }}
+                                </p>
+
+                            {% endif %}
+
+
+                            <div class="property-bottom">
+
+                                <div class="rent">
+
+                                    KSh
+                                    {{ property.rent|floatformat:0 }}
+
+                                    <span>
+                                        / month
+                                    </span>
+
+                                </div>
+
+
+                                <a
+                                    href="{% url 'property_detail' property.id %}"
+                                    class="view-button"
+                                >
+                                    View
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    {% empty %}
+
+
+                    <div class="property-card">
+
+                        <div class="property-image">
+
+                            <div
+                                style="
+                                    width: 100%;
+                                    height: 100%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    background: #E7C98B;
+                                    font-size: 60px;
+                                "
+                            >
+                                🏠
+                            </div>
+
+                        </div>
+
+
+                        <div class="property-info">
+
+                            <h3>
+                                No Properties Available
+                            </h3>
+
+                            <p>
+                                There are currently no available
+                                properties. Please check again later.
+                            </p>
+
+
+                            <div class="property-bottom">
+
+                                <a
+                                    href="{% url 'browse_properties' %}"
+                                    class="view-button"
+                                >
+                                    Browse Properties
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 FOOTER
+            ========================== -->
+
+            <footer class="footer">
+
+                <p>
+                    <strong>CampusCrib</strong>
+                    — Making student accommodation
+                    easier and more convenient.
+                </p>
+
+
+                <p>
+                    © 2026 CampusCrib.
+                    All rights reserved.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

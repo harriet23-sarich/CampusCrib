@@ -1,0 +1,1685 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Browse Properties | CampusCrib</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #CBC1BF;
+            color: #312537;
+            min-height: 100vh;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            background: #312537;
+            color: white;
+            padding: 16px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #CC9AA1;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #CC9AA1;
+        }
+
+
+        /* =========================
+           PAGE
+        ========================= */
+
+        .page {
+            width: 92%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            color: #312537;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #5f555d;
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           MESSAGES
+        ========================= */
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            background: white;
+            border-left: 5px solid #CC9AA1;
+            padding: 13px 16px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            color: #312537;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+
+        /* =========================
+           SEARCH AND FILTERS
+        ========================= */
+
+        .filter-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(49, 37, 55, 0.10);
+        }
+
+        .filter-title {
+            color: #312537;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            color: #312537;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            width: 100%;
+            padding: 10px 11px;
+            border: 1px solid #d8d0d2;
+            border-radius: 6px;
+            background: #faf8f8;
+            color: #312537;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .filter-group input:focus,
+        .filter-group select:focus {
+            border-color: #7E5867;
+            box-shadow: 0 0 0 2px rgba(126, 88, 103, 0.12);
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .filter-button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            background: #312537;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .filter-button:hover {
+            background: #7E5867;
+        }
+
+        .clear-button {
+            padding: 10px 20px;
+            border-radius: 6px;
+            background: #CBC1BF;
+            color: #312537;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s ease;
+        }
+
+        .clear-button:hover {
+            background: #CC9AA1;
+        }
+
+
+        /* =========================
+           PROPERTY GRID
+        ========================= */
+
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(49, 37, 55, 0.12);
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .property-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 7px 18px rgba(49, 37, 55, 0.18);
+        }
+
+
+        /* =========================
+           PROPERTY IMAGE
+        ========================= */
+
+        .property-image {
+            width: 100%;
+            height: 155px;
+            overflow: hidden;
+            background: #7E5867;
+        }
+
+        .property-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .no-image {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            background: #7E5867;
+        }
+
+
+        /* =========================
+           PROPERTY CONTENT
+        ========================= */
+
+        .property-content {
+            padding: 16px;
+        }
+
+        .property-title {
+            color: #312537;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .property-location {
+            color: #7E5867;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .property-location span {
+            color: #3D4817;
+            font-weight: bold;
+        }
+
+        .property-description {
+            color: #665d63;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+
+        /* =========================
+           PROPERTY INFO
+        ========================= */
+
+        .property-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .info-item {
+            background: #CBC1BF;
+            padding: 8px;
+            border-radius: 6px;
+        }
+
+        .info-label {
+            display: block;
+            font-size: 10px;
+            color: #6d6268;
+            margin-bottom: 3px;
+        }
+
+        .info-value {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            color: #312537;
+        }
+
+
+        /* =========================
+           RENT
+        ========================= */
+
+        .rent {
+            color: #3D4817;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .rent small {
+            font-size: 11px;
+            font-weight: normal;
+            color: #6d6268;
+        }
+
+
+        /* =========================
+           RATING SUMMARY
+        ========================= */
+
+        .rating-summary {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .rating-summary .stars {
+            color: #CC9AA1;
+            font-size: 17px;
+            letter-spacing: 1px;
+        }
+
+        .rating-number {
+            font-weight: bold;
+            color: #312537;
+        }
+
+        .rating-count {
+            color: #777;
+            font-size: 12px;
+        }
+
+
+        /* =========================
+           STUDENT RATING
+        ========================= */
+
+        .student-rating {
+            border-top: 1px solid #e4dddd;
+            padding-top: 12px;
+            margin-top: 10px;
+            margin-bottom: 14px;
+        }
+
+        .student-rating-label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            color: #312537;
+            margin-bottom: 7px;
+        }
+
+        .rating-stars {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .rating-star {
+            border: none;
+            background: transparent;
+            padding: 0;
+            margin: 0;
+            font-size: 25px;
+            line-height: 1;
+            color: #CBC1BF;
+            cursor: pointer;
+            transition:
+                color 0.15s ease,
+                transform 0.15s ease;
+        }
+
+        .rating-star:hover {
+            color: #CC9AA1;
+            transform: scale(1.15);
+        }
+
+        .rating-star.selected {
+            color: #CC9AA1;
+        }
+
+        .rating-star:active {
+            transform: scale(0.95);
+        }
+
+        .rating-star:focus {
+            outline: none;
+        }
+
+
+        /* =========================
+           ACTION BUTTONS
+        ========================= */
+
+        .property-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px 8px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.2s ease;
+            border: none;
+            min-height: 40px;
+        }
+
+        .btn-details {
+            background: #312537;
+            color: white;
+        }
+
+        .btn-details:hover {
+            background: #7E5867;
+        }
+
+
+        /* =========================
+           WHATSAPP BUTTON
+        ========================= */
+
+        .whatsapp-button {
+            flex: 1;
+            min-height: 40px;
+            border: none;
+            border-radius: 6px;
+            background: #20bd5a;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition:
+                background 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .whatsapp-button:hover {
+            background: #20bd5a;
+            transform: translateY(-1px);
+        }
+
+        .whatsapp-button:active {
+            transform: translateY(0);
+        }
+
+        .whatsapp-icon {
+            width: 25px;
+            height: 25px;
+            display: block;
+        }
+
+        .whatsapp-icon svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+
+        /* =========================
+           NO WHATSAPP
+        ========================= */
+
+        .whatsapp-unavailable {
+            flex: 1;
+            min-height: 40px;
+            border-radius: 6px;
+            background: #e8e3e3;
+            color: #8a8085;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            text-align: center;
+        }
+
+
+        /* =========================
+           NO PROPERTIES
+        ========================= */
+
+        .no-properties {
+            background: white;
+            padding: 50px 25px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(49, 37, 55, 0.10);
+        }
+
+        .no-properties h2 {
+            color: #312537;
+            margin-bottom: 10px;
+        }
+
+        .no-properties p {
+            color: #6d6268;
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 950px) {
+
+            .property-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .navbar {
+                padding: 14px 20px;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .page {
+                width: 94%;
+                margin: 20px auto;
+            }
+
+            .property-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-actions {
+                flex-direction: column;
+            }
+
+            .filter-button,
+            .clear-button {
+                width: 100%;
+            }
+
+            .page-header h1 {
+                font-size: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <nav class="navbar">
+
+        <a
+            href="{% url 'student_dashboard' %}"
+            class="logo"
+        >
+            CampusCrib
+        </a>
+
+
+        <div class="nav-links">
+
+            <a href="{% url 'student_dashboard' %}">
+                Dashboard
+            </a>
+
+            <a href="{% url 'browse_properties' %}">
+                Browse Properties
+            </a>
+
+            <a href="{% url 'my_requests' %}">
+                My Requests
+            </a>
+
+            <a href="{% url 'logout' %}">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =========================
+         PAGE
+    ========================= -->
+
+    <main class="page">
+
+
+        <div class="page-header">
+
+            <h1>
+                Browse Properties
+            </h1>
+
+            <p>
+                Find accommodation that suits your needs.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             MESSAGES
+        ========================= -->
+
+        {% if messages %}
+
+            <div class="messages">
+
+                {% for message in messages %}
+
+                    <div class="message">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- =========================
+             SEARCH AND FILTERS
+        ========================= -->
+
+        <div class="filter-box">
+
+            <div class="filter-title">
+                Search & Filter Properties
+            </div>
+
+
+            <form
+                method="GET"
+                action="{% url 'browse_properties' %}"
+            >
+
+                <div class="filter-grid">
+
+
+                    <!-- LOCATION SEARCH -->
+
+                    <div class="filter-group">
+
+                        <label for="search">
+                            Location
+                        </label>
+
+                        <input
+                            type="text"
+                            id="search"
+                            name="search"
+                            value="{{ search }}"
+                            placeholder="e.g. Kisumu, Milimani"
+                        >
+
+                    </div>
+
+
+                    <!-- MINIMUM RENT -->
+
+                    <div class="filter-group">
+
+                        <label for="min_rent">
+                            Minimum Rent
+                        </label>
+
+                        <input
+                            type="number"
+                            id="min_rent"
+                            name="min_rent"
+                            value="{{ min_rent }}"
+                            placeholder="e.g. 5000"
+                            min="0"
+                        >
+
+                    </div>
+
+
+                    <!-- MAXIMUM RENT -->
+
+                    <div class="filter-group">
+
+                        <label for="max_rent">
+                            Maximum Rent
+                        </label>
+
+                        <input
+                            type="number"
+                            id="max_rent"
+                            name="max_rent"
+                            value="{{ max_rent }}"
+                            placeholder="e.g. 15000"
+                            min="0"
+                        >
+
+                    </div>
+
+
+                    <!-- HOUSE TYPE -->
+
+                    <div class="filter-group">
+
+                        <label for="house_type">
+                            House Type
+                        </label>
+
+                        <select
+                            id="house_type"
+                            name="house_type"
+                        >
+
+                            <option value="">
+                                All House Types
+                            </option>
+
+                            {% for value, label in house_types %}
+
+                                <option
+                                    value="{{ value }}"
+                                    {% if house_type == value %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    {{ label }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- BEDROOMS -->
+
+                    <div class="filter-group">
+
+                        <label for="bedrooms">
+                            Bedrooms
+                        </label>
+
+                        <select
+                            id="bedrooms"
+                            name="bedrooms"
+                        >
+
+                            <option value="">
+                                Any Bedrooms
+                            </option>
+
+                            <option
+                                value="0"
+                                {% if bedrooms == '0' %}
+                                    selected
+                                {% endif %}
+                            >
+                                0 Bedrooms
+                            </option>
+
+                            <option
+                                value="1"
+                                {% if bedrooms == '1' %}
+                                    selected
+                                {% endif %}
+                            >
+                                1 Bedroom
+                            </option>
+
+                            <option
+                                value="2"
+                                {% if bedrooms == '2' %}
+                                    selected
+                                {% endif %}
+                            >
+                                2 Bedrooms
+                            </option>
+
+                            <option
+                                value="3"
+                                {% if bedrooms == '3' %}
+                                    selected
+                                {% endif %}
+                            >
+                                3 Bedrooms
+                            </option>
+
+                            <option
+                                value="4"
+                                {% if bedrooms == '4' %}
+                                    selected
+                                {% endif %}
+                            >
+                                4 Bedrooms
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- HOSTEL BEDS -->
+
+                    <div class="filter-group">
+
+                        <label for="number_of_beds">
+                            Hostel Beds
+                        </label>
+
+                        <select
+                            id="number_of_beds"
+                            name="number_of_beds"
+                        >
+
+                            <option value="">
+                                Any Number of Beds
+                            </option>
+
+                            <option
+                                value="0"
+                                {% if number_of_beds == '0' %}
+                                    selected
+                                {% endif %}
+                            >
+                                0 Beds
+                            </option>
+
+                            <option
+                                value="1"
+                                {% if number_of_beds == '1' %}
+                                    selected
+                                {% endif %}
+                            >
+                                1 Bed
+                            </option>
+
+                            <option
+                                value="2"
+                                {% if number_of_beds == '2' %}
+                                    selected
+                                {% endif %}
+                            >
+                                2 Beds
+                            </option>
+
+                            <option
+                                value="3"
+                                {% if number_of_beds == '3' %}
+                                    selected
+                                {% endif %}
+                            >
+                                3 Beds
+                            </option>
+
+                            <option
+                                value="4"
+                                {% if number_of_beds == '4' %}
+                                    selected
+                                {% endif %}
+                            >
+                                4 Beds
+                            </option>
+
+                            <option
+                                value="5"
+                                {% if number_of_beds == '5' %}
+                                    selected
+                                {% endif %}
+                            >
+                                5 Beds
+                            </option>
+
+                            <option
+                                value="6"
+                                {% if number_of_beds == '6' %}
+                                    selected
+                                {% endif %}
+                            >
+                                6 Beds
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- FILTER BUTTONS -->
+
+                <div class="filter-actions">
+
+                    <button
+                        type="submit"
+                        class="filter-button"
+                    >
+                        Search & Filter
+                    </button>
+
+
+                    <a
+                        href="{% url 'browse_properties' %}"
+                        class="clear-button"
+                    >
+                        Clear Filters
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- =========================
+             CSRF TOKEN
+        ========================= -->
+
+        <input
+            type="hidden"
+            id="csrf-token"
+            value="{{ csrf_token }}"
+        >
+
+
+        <!-- =========================
+             PROPERTIES
+        ========================= -->
+
+        {% if properties %}
+
+            <div class="property-grid">
+
+                {% for property in properties %}
+
+
+                    <div class="property-card">
+
+
+                        <!-- PROPERTY IMAGE -->
+
+                        <div class="property-image">
+
+                            {% with property.images.all|first as image %}
+
+                                {% if image %}
+
+                                    <img
+                                        src="{{ image.image.url }}"
+                                        alt="{{ property.title }}"
+                                    >
+
+                                {% else %}
+
+                                    <div class="no-image">
+                                        No Image Available
+                                    </div>
+
+                                {% endif %}
+
+                            {% endwith %}
+
+                        </div>
+
+
+                        <!-- PROPERTY CONTENT -->
+
+                        <div class="property-content">
+
+
+                            <div class="property-title">
+                                {{ property.title }}
+                            </div>
+
+
+                            <div class="property-location">
+
+                                Location:
+
+                                <span>
+                                    {{ property.location }}
+                                </span>
+
+                            </div>
+
+
+                            <div class="rent">
+
+                                KSh {{ property.rent }}
+
+                                <small>
+                                    / month
+                                </small>
+
+                            </div>
+
+
+                            <!-- PROPERTY INFO -->
+
+                            <div class="property-info">
+
+
+                                <div class="info-item">
+
+                                    <span class="info-label">
+                                        House Type
+                                    </span>
+
+                                    <span class="info-value">
+                                        {{ property.get_house_type_display }}
+                                    </span>
+
+                                </div>
+
+
+                                <div class="info-item">
+
+                                    <span class="info-label">
+                                        Bedrooms
+                                    </span>
+
+                                    <span class="info-value">
+                                        {{ property.bedrooms }}
+                                    </span>
+
+                                </div>
+
+
+                                <div class="info-item">
+
+                                    <span class="info-label">
+                                        Hostel Beds
+                                    </span>
+
+                                    <span class="info-value">
+                                        {{ property.number_of_beds }}
+                                    </span>
+
+                                </div>
+
+
+                                <div class="info-item">
+
+                                    <span class="info-label">
+                                        Availability
+                                    </span>
+
+                                    <span class="info-value">
+
+                                        {% if property.is_available %}
+                                            Available
+                                        {% else %}
+                                            Unavailable
+                                        {% endif %}
+
+                                    </span>
+
+                                </div>
+
+
+                            </div>
+
+
+                            <!-- DESCRIPTION -->
+
+                            {% if property.description %}
+
+                                <div class="property-description">
+
+                                    {{ property.description|truncatewords:18 }}
+
+                                </div>
+
+                            {% endif %}
+
+
+                            <!-- =========================
+                                 RATING SUMMARY
+                            ========================= -->
+
+                            <div class="rating-summary">
+
+                                <span class="stars">
+
+                                    {% if property.average_rating %}
+                                        ★
+                                    {% else %}
+                                        ☆
+                                    {% endif %}
+
+                                </span>
+
+
+                                <span class="rating-number">
+
+                                    {% if property.average_rating %}
+                                        {{ property.average_rating|floatformat:1 }}
+                                    {% else %}
+                                        0.0
+                                    {% endif %}
+
+                                </span>
+
+
+                                <span class="rating-count">
+                                    ({{ property.rating_count }})
+                                </span>
+
+                            </div>
+
+
+                            <!-- =========================
+                                 STUDENT RATING
+                            ========================= -->
+
+                            {% if property.has_accepted_viewing %}
+
+                                <div
+                                    class="student-rating"
+                                    data-property-id="{{ property.id }}"
+                                    data-current-rating="{{ property.student_rating_value|default:'' }}"
+                                >
+
+                                    <span class="student-rating-label">
+                                        Your rating
+                                    </span>
+
+
+                                    <div class="rating-stars">
+
+
+                                        <button
+                                            type="button"
+                                            class="rating-star"
+                                            data-rating="1"
+                                            aria-label="Rate 1 star"
+                                        >
+                                            ★
+                                        </button>
+
+
+                                        <button
+                                            type="button"
+                                            class="rating-star"
+                                            data-rating="2"
+                                            aria-label="Rate 2 stars"
+                                        >
+                                            ★
+                                        </button>
+
+
+                                        <button
+                                            type="button"
+                                            class="rating-star"
+                                            data-rating="3"
+                                            aria-label="Rate 3 stars"
+                                        >
+                                            ★
+                                        </button>
+
+
+                                        <button
+                                            type="button"
+                                            class="rating-star"
+                                            data-rating="4"
+                                            aria-label="Rate 4 stars"
+                                        >
+                                            ★
+                                        </button>
+
+
+                                        <button
+                                            type="button"
+                                            class="rating-star"
+                                            data-rating="5"
+                                            aria-label="Rate 5 stars"
+                                        >
+                                            ★
+                                        </button>
+
+
+                                    </div>
+
+                                </div>
+
+                            {% endif %}
+
+
+                            <!-- =========================
+                                 VIEW DETAILS + WHATSAPP
+                            ========================= -->
+
+                            <div class="property-actions">
+
+
+                                <a
+                                    href="{% url 'property_detail' property.id %}"
+                                    class="btn btn-details"
+                                >
+                                    View Details
+                                </a>
+
+
+                                {% if property.landlord.phone_number %}
+
+                                    <button
+                                        type="button"
+                                        class="whatsapp-button"
+                                        data-phone="{{ property.landlord.phone_number }}"
+                                        data-property="{{ property.title }}"
+                                        data-location="{{ property.location }}"
+                                        data-rent="{{ property.rent }}"
+                                        onclick="openWhatsApp(this)"
+                                        aria-label="Contact landlord on WhatsApp"
+                                        title="Contact landlord on WhatsApp"
+                                    >
+
+                                        <span class="whatsapp-icon">
+
+                                            <svg
+                                                viewBox="0 0 32 32"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
+
+                                                <path
+                                                    d="M16 3.2C9 3.2 3.3 8.9 3.3 15.9c0 2.2.6 4.3 1.7 6.1L3.1 28.8l7-1.8c1.8 1 3.8 1.5 5.9 1.5h.1c7 0 12.7-5.7 12.7-12.7C28.8 8.9 23 3.2 16 3.2Z"
+                                                    fill="none"
+                                                    stroke="white"
+                                                    stroke-width="2.3"
+                                                    stroke-linejoin="round"
+                                                />
+
+                                                <path
+                                                    d="M11.3 9.8c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.3 3.7 5.6 5 2.8 1.1 3.3.9 3.9.9.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.7-.4-.4-.2-2-.9-2.3-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.7.1-.4-.2-1.4-.5-2.6-1.6-.9-.8-1.6-1.8-1.8-2.1-.2-.3 0-.5.1-.7.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.8-1-2.4Z"
+                                                    fill="white"
+                                                />
+
+                                            </svg>
+
+                                        </span>
+
+                                    </button>
+
+                                {% endif %}
+
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                {% endfor %}
+
+            </div>
+
+
+        {% else %}
+
+
+            <div class="no-properties">
+
+                <h2>
+                    No Properties Found
+                </h2>
+
+                <p>
+                    No available properties match your search or filters.
+                    Try adjusting your filters and search again.
+                </p>
+
+            </div>
+
+
+        {% endif %}
+
+
+    </main>
+
+
+    <!-- =========================
+         RATING JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        document.addEventListener(
+            'DOMContentLoaded',
+            function () {
+
+                const ratingContainers =
+                    document.querySelectorAll(
+                        '.student-rating'
+                    );
+
+
+                ratingContainers.forEach(
+                    function (container) {
+
+                        const propertyId =
+                            container.dataset.propertyId;
+
+                        const currentRating =
+                            parseInt(
+                                container.dataset.currentRating
+                            ) || 0;
+
+                        const stars =
+                            container.querySelectorAll(
+                                '.rating-star'
+                            );
+
+
+                        stars.forEach(
+                            function (star) {
+
+                                const starValue =
+                                    parseInt(
+                                        star.dataset.rating
+                                    );
+
+
+                                if (
+                                    starValue <= currentRating
+                                ) {
+
+                                    star.classList.add(
+                                        'selected'
+                                    );
+
+                                }
+
+                            }
+                        );
+
+
+                        stars.forEach(
+                            function (star) {
+
+                                star.addEventListener(
+                                    'click',
+                                    function () {
+
+                                        const rating =
+                                            this.dataset.rating;
+
+
+                                        submitRating(
+                                            propertyId,
+                                            rating,
+                                            container
+                                        );
+
+                                    }
+                                );
+
+                            }
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+
+        /* =========================
+           SAVE RATING
+        ========================= */
+
+        function submitRating(
+            propertyId,
+            rating,
+            container
+        ) {
+
+            const csrfToken =
+                document.getElementById(
+                    'csrf-token'
+                ).value;
+
+
+            const formData =
+                new FormData();
+
+
+            formData.append(
+                'rating',
+                rating
+            );
+
+
+            fetch(
+                `/properties/rate/${propertyId}/`,
+                {
+                    method: 'POST',
+
+                    headers: {
+                        'X-CSRFToken': csrfToken,
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+
+                    body: formData
+                }
+            )
+
+            .then(
+                function (response) {
+                    return response.json();
+                }
+            )
+
+            .then(
+                function (data) {
+
+                    if (!data.success) {
+
+                        alert(
+                            data.message ||
+                            'Unable to save rating.'
+                        );
+
+                        return;
+
+                    }
+
+
+                    const stars =
+                        container.querySelectorAll(
+                            '.rating-star'
+                        );
+
+
+                    stars.forEach(
+                        function (star) {
+
+                            const starValue =
+                                parseInt(
+                                    star.dataset.rating
+                                );
+
+
+                            if (
+                                starValue <= data.rating
+                            ) {
+
+                                star.classList.add(
+                                    'selected'
+                                );
+
+                            } else {
+
+                                star.classList.remove(
+                                    'selected'
+                                );
+
+                            }
+
+                        }
+                    );
+
+
+                    const card =
+                        container.closest(
+                            '.property-card'
+                        );
+
+
+                    const ratingNumber =
+                        card.querySelector(
+                            '.rating-number'
+                        );
+
+
+                    const ratingCount =
+                        card.querySelector(
+                            '.rating-count'
+                        );
+
+
+                    if (ratingNumber) {
+
+                        ratingNumber.textContent =
+                            data.average_rating.toFixed(1);
+
+                    }
+
+
+                    if (ratingCount) {
+
+                        ratingCount.textContent =
+                            '(' +
+                            data.rating_count +
+                            ')';
+
+                    }
+
+
+                    container.dataset.currentRating =
+                        data.rating;
+
+                }
+            )
+
+            .catch(
+                function (error) {
+
+                    console.error(
+                        'Rating error:',
+                        error
+                    );
+
+                    alert(
+                        'Something went wrong while saving your rating.'
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =========================
+           WHATSAPP
+        ========================= */
+
+        function openWhatsApp(button) {
+
+            let phone =
+                button.dataset.phone;
+
+
+            const property =
+                button.dataset.property;
+
+
+            const location =
+                button.dataset.location;
+
+
+            const rent =
+                button.dataset.rent;
+
+
+            phone =
+                phone.replace(
+                    /[^0-9+]/g,
+                    ''
+                );
+
+
+            if (
+                phone.startsWith('0')
+            ) {
+
+                phone =
+                    '254' +
+                    phone.substring(1);
+
+            }
+
+
+            if (
+                phone.startsWith('+254')
+            ) {
+
+                phone =
+                    phone.substring(1);
+
+            }
+
+
+            const message =
+                `Hello, I am interested in ${property} listed on CampusCrib. ` +
+                `The property is located in ${location} and the rent is KSh ${rent} per month. ` +
+                `I would like to know if it is still available. Thank you.`;
+
+
+            const encodedMessage =
+                encodeURIComponent(
+                    message
+                );
+
+
+            const whatsappUrl =
+                `https://wa.me/${phone}?text=${encodedMessage}`;
+
+
+            window.open(
+                whatsappUrl,
+                '_blank'
+            );
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

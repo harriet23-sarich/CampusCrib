@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration | CampusCrib</title>
+
+    
+<style>
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        min-height: 100vh;
+        font-family: Arial, sans-serif;
+        background: #7E5867;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px;
+    }
+
+    .register-container {
+        width: 100%;
+        max-width: 650px;
+        background: #CC9AA1;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 15px 40px rgba(49, 37, 55, 0.30);
+    }
+
+    .logo {
+        text-align: center;
+        color: #3D4817;
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #7E5867;
+        margin-bottom: 30px;
+        font-size: 15px;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 7px;
+        color: #3D4817;
+        font-weight: 700;
+    }
+
+    input {
+        width: 100%;
+        padding: 13px 15px;
+        border: 2px solid #B8AAAE;
+        border-radius: 9px;
+        background: #F7F4F3;
+        color: #7E5867;
+        font-size: 15px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    input:focus {
+        border-color: #CC9AA1;
+        box-shadow: 0 0 0 3px rgba(204, 154, 161, 0.18);
+    }
+
+    input::placeholder {
+        color: #8A7A82;
+    }
+
+    .error {
+        color: #8E3F4B;
+        font-size: 13px;
+        margin-top: 5px;
+    }
+
+    .form-error {
+        background: #F7F4F3;
+        color: #8E3F4B;
+        padding: 12px;
+        border-left: 4px solid #CC9AA1;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+
+    .register-button {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 9px;
+        background: #3D4817;
+        color: #FFFFFF;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 5px;
+    }
+
+    .register-button:hover {
+        background: #8E3F4B;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(49, 37, 55, 0.18);
+    }
+
+    .login-link {
+        text-align: center;
+        margin-top: 22px;
+        color: #7E5867;
+        font-size: 14px;
+    }
+
+    .login-link a {
+        color: #CBC1BF;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .login-link a:hover {
+        color: #7E5867;
+        text-decoration: underline;
+    }
+
+    .student-note {
+        background: #E2D9D7;
+        color: #312537;
+        padding: 12px 15px;
+        border-radius: 9px;
+        margin-bottom: 25px;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 600;
+        border: 1px solid #B8AAAE;
+    }
+
+    @media (max-width: 600px) {
+
+        body {
+            padding: 15px;
+        }
+
+        .register-container {
+            padding: 25px;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .logo {
+            font-size: 27px;
+        }
+
+    }
+
+</style>
+</head>
+
+
+<body>
+
+    <div class="register-container">
+
+        <div class="logo">
+            CampusCrib
+        </div>
+
+        <p class="subtitle">
+            Create your student account
+        </p>
+
+
+        <div class="student-note">
+            Student registration is open to university students.
+        </div>
+
+
+        {% if form.non_field_errors %}
+
+            <div class="form-error">
+
+                {% for error in form.non_field_errors %}
+                    {{ error }}
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="{{ form.first_name.id_for_label }}">
+                        First Name
+                    </label>
+
+                    {{ form.first_name }}
+
+                    {% for error in form.first_name.errors %}
+                        <div class="error">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="{{ form.last_name.id_for_label }}">
+                        Last Name
+                    </label>
+
+                    {{ form.last_name }}
+
+                    {% for error in form.last_name.errors %}
+                        <div class="error">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="{{ form.username.id_for_label }}">
+                    Username
+                </label>
+
+                {{ form.username }}
+
+                {% for error in form.username.errors %}
+                    <div class="error">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="{{ form.email.id_for_label }}">
+                    Email Address
+                </label>
+
+                {{ form.email }}
+
+                {% for error in form.email.errors %}
+                    <div class="error">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="{{ form.phone_number.id_for_label }}">
+                    Phone Number
+                </label>
+
+                {{ form.phone_number }}
+
+                {% for error in form.phone_number.errors %}
+                    <div class="error">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="{{ form.password.id_for_label }}">
+                    Password
+                </label>
+
+                {{ form.password }}
+
+                {% for error in form.password.errors %}
+                    <div class="error">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="{{ form.confirm_password.id_for_label }}">
+                    Confirm Password
+                </label>
+
+                {{ form.confirm_password }}
+
+                {% for error in form.confirm_password.errors %}
+                    <div class="error">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="register-button"
+            >
+                Create Student Account
+            </button>
+
+        </form>
+
+
+        <div class="login-link">
+
+            Already have an account?
+
+            <a href="{% url 'login' %}">
+                Login here
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

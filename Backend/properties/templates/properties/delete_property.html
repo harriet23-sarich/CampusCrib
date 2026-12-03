@@ -1,0 +1,276 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Delete Property | CampusCrib</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #CBC1BF;
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            color: #312537;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: #FFFFFF;
+
+            padding: 30px;
+
+            border-radius: 16px;
+
+            border: 1px solid #E1D9D8;
+
+            box-shadow:
+                0 12px 30px rgba(49, 37, 55, 0.12);
+
+            text-align: center;
+        }
+
+        /* BRAND */
+
+        .brand {
+            font-size: 30px;
+            font-weight: 800;
+            color: #312537;
+            margin-bottom: 25px;
+        }
+
+        .brand span {
+            color: #CC9AA1;
+        }
+
+        /* WARNING ICON */
+
+        .warning-icon {
+            width: 65px;
+            height: 65px;
+
+            margin: 0 auto 18px;
+
+            border-radius: 50%;
+
+            background: #F0E2E5;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 30px;
+        }
+
+        /* TEXT */
+
+        h2 {
+            color: #312537;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .question {
+            color: #7E5867;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .property-name {
+            background: #CBC1BF;
+
+            padding: 14px;
+
+            border-radius: 9px;
+
+            color: #312537;
+
+            font-size: 15px;
+            font-weight: 800;
+
+            margin-bottom: 22px;
+        }
+
+        .warning {
+            color: #7E5867;
+            font-size: 11px;
+            margin-bottom: 22px;
+        }
+
+        /* BUTTONS */
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .button {
+            flex: 1;
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            border: none;
+
+            font-family: inherit;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.25s ease;
+        }
+
+        .cancel-button {
+            background: #312537;
+            color: #FFFFFF;
+        }
+
+        .cancel-button:hover {
+            background: #7E5867;
+            transform: translateY(-2px);
+        }
+
+        .delete-button {
+            background: #7E5867;
+            color: #FFFFFF;
+        }
+
+        .delete-button:hover {
+            background: #312537;
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            margin-top: 22px;
+
+            color: #7E5867;
+
+            font-size: 10px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 500px) {
+
+            .container {
+                padding: 24px 18px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <div class="brand">
+        Campus<span>Crib</span>
+    </div>
+
+
+    <div class="warning-icon">
+        🗑️
+    </div>
+
+
+    <h2>
+        Delete Property?
+    </h2>
+
+
+    <p class="question">
+        Are you sure you want to permanently delete this property?
+    </p>
+
+
+    <div class="property-name">
+
+        {{ property.title }}
+
+    </div>
+
+
+    <p class="warning">
+        ⚠️ This action cannot be undone. All information associated
+        with this property will be removed.
+    </p>
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="actions">
+
+            <a
+                href="{% url 'landlord_dashboard' %}"
+                class="button cancel-button"
+            >
+                Cancel
+            </a>
+
+
+            <button
+                type="submit"
+                class="button delete-button"
+            >
+                🗑️ Yes, Delete
+            </button>
+
+        </div>
+
+    </form>
+
+
+    <footer>
+        CampusCrib &copy; 2026
+    </footer>
+
+
+</div>
+
+
+</body>
+
+</html>

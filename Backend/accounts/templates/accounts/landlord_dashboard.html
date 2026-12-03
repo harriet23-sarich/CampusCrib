@@ -1,0 +1,1547 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Landlord Dashboard | CampusCrib</title>
+
+
+    <style>
+
+        /* =========================
+           GENERAL
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #CBC1BF;
+            color: #312537;
+            min-height: 100vh;
+        }
+
+
+        /* =========================
+           DASHBOARD
+        ========================= */
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            width: 240px;
+            background: #312537;
+            color: #FFFFFF;
+
+            padding: 25px 15px;
+
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        .logo {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+
+        .logo h1 {
+            font-size: 25px;
+            font-weight: 800;
+            color: #FFFFFF;
+        }
+
+
+        .logo span {
+            color: #CC9AA1;
+        }
+
+
+        .logo p {
+            color: #CBC1BF;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+
+        .nav a {
+            text-decoration: none;
+            color: #CBC1BF;
+
+            padding: 12px 14px;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            transition: 0.25s ease;
+        }
+
+
+        .nav a:hover {
+            background: #7E5867;
+            color: #FFFFFF;
+        }
+
+
+        .nav a.active {
+            background: #CC9AA1;
+            color: #312537;
+        }
+
+
+        .logout {
+            margin-top: auto;
+        }
+
+
+        .logout a {
+            display: block;
+
+            text-decoration: none;
+            text-align: center;
+
+            background: #7E5867;
+            color: #FFFFFF;
+
+            padding: 11px;
+
+            border-radius: 8px;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            transition: 0.25s ease;
+        }
+
+
+        .logout a:hover {
+            background: #CC9AA1;
+            color: #312537;
+        }
+
+
+        /* =========================
+           MAIN CONTENT
+        ========================= */
+
+        .main-content {
+            margin-left: 240px;
+
+            width: calc(100% - 240px);
+
+            padding: 28px 32px;
+        }
+
+
+        /* =========================
+           TOP BAR
+        ========================= */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+
+        .topbar h2 {
+            color: #312537;
+            font-size: 24px;
+        }
+
+
+        .topbar p {
+            color: #7E5867;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            background: #FFFFFF;
+
+            padding: 8px 13px;
+
+            border-radius: 30px;
+
+            box-shadow:
+                0 3px 10px rgba(49, 37, 55, 0.08);
+        }
+
+
+        .avatar {
+            width: 35px;
+            height: 35px;
+
+            border-radius: 50%;
+
+            background: #CC9AA1;
+            color: #312537;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+
+        .profile span {
+            font-size: 12px;
+            font-weight: 700;
+            color: #312537;
+        }
+
+
+        /* =========================
+           WELCOME CARD
+        ========================= */
+
+        .welcome-card {
+            background: linear-gradient(
+                135deg,
+                #312537,
+                #7E5867
+            );
+
+            color: #FFFFFF;
+
+            border-radius: 15px;
+
+            padding: 25px 28px;
+
+            margin-bottom: 25px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            box-shadow:
+                0 8px 22px rgba(49, 37, 55, 0.16);
+        }
+
+
+        .welcome-card h1 {
+            font-size: 24px;
+            margin-bottom: 7px;
+        }
+
+
+        .welcome-card p {
+            color: #E8DDE0;
+            font-size: 13px;
+        }
+
+
+        .welcome-icon {
+            font-size: 50px;
+            opacity: 0.85;
+        }
+
+
+        /* =========================
+           SECTION HEADINGS
+        ========================= */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 13px;
+        }
+
+
+        .section-heading h3 {
+            font-size: 17px;
+            color: #312537;
+        }
+
+
+        /* =========================
+           STATISTICS
+        ========================= */
+
+        .stats-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+
+            margin-bottom: 28px;
+        }
+
+
+        .stat-card {
+            background: #FFFFFF;
+
+            padding: 17px;
+
+            border-radius: 12px;
+
+            border: 1px solid #E1D9D8;
+
+            box-shadow:
+                0 4px 12px rgba(49, 37, 55, 0.07);
+
+            display: flex;
+            align-items: center;
+
+            gap: 13px;
+
+            transition: 0.25s ease;
+        }
+
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 8px 18px rgba(49, 37, 55, 0.12);
+        }
+
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+
+            min-width: 45px;
+
+            border-radius: 11px;
+
+            background: #CBC1BF;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 20px;
+        }
+
+
+        .stat-info span {
+            display: block;
+
+            color: #7E5867;
+
+            font-size: 10px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.6px;
+
+            font-weight: 700;
+        }
+
+
+        .stat-info strong {
+            display: block;
+
+            color: #312537;
+
+            font-size: 22px;
+
+            margin-top: 3px;
+        }
+
+
+        /* =========================
+           LOWER CONTENT
+        ========================= */
+
+        .content-grid {
+            display: grid;
+
+            grid-template-columns:
+                1.4fr 1fr;
+
+            gap: 20px;
+        }
+
+
+        .dashboard-card {
+            background: #FFFFFF;
+
+            border-radius: 13px;
+
+            padding: 20px;
+
+            border: 1px solid #E1D9D8;
+
+            box-shadow:
+                0 4px 12px rgba(49, 37, 55, 0.07);
+        }
+
+
+        /* =========================
+           PROPERTY SECTION
+        ========================= */
+
+        .property-item {
+            display: flex;
+
+            gap: 12px;
+
+            padding: 12px 0;
+
+            border-bottom:
+                1px solid #E8E1E0;
+        }
+
+
+        .property-item:last-child {
+            border-bottom: none;
+        }
+
+
+        .property-image {
+            width: 85px;
+            height: 70px;
+
+            min-width: 85px;
+
+            border-radius: 8px;
+
+            object-fit: cover;
+
+            background: #CBC1BF;
+        }
+
+
+        .no-image {
+            width: 85px;
+            height: 70px;
+
+            min-width: 85px;
+
+            border-radius: 8px;
+
+            background: #E8E1E0;
+
+            color: #7E5867;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 10px;
+
+            text-align: center;
+        }
+
+
+        .property-details {
+            flex: 1;
+        }
+
+
+        .property-details h4 {
+            color: #312537;
+
+            font-size: 14px;
+
+            margin-bottom: 4px;
+        }
+
+
+        .property-details p {
+            color: #7E5867;
+
+            font-size: 11px;
+
+            margin-bottom: 4px;
+        }
+
+
+        .rent {
+            color: #312537 !important;
+
+            font-weight: 800;
+        }
+
+
+        /* =========================
+           AVAILABILITY
+        ========================= */
+
+        .availability {
+            display: inline-block;
+
+            padding: 4px 7px;
+
+            border-radius: 5px;
+
+            font-size: 9px;
+
+            font-weight: 700;
+        }
+
+
+        .available {
+            background: #E5E9D7;
+
+            color: #3D4817;
+        }
+
+
+        .unavailable {
+            background: #F0E2E5;
+
+            color: #7E5867;
+        }
+
+
+        /* =========================
+           PROPERTY ACTIONS
+        ========================= */
+
+        .property-actions {
+            display: flex;
+
+            gap: 5px;
+
+            margin-top: 7px;
+        }
+        .view-property-button,
+.edit-property-button,
+.delete-property-button {
+
+    display: inline-block;
+
+    padding: 7px 11px;
+
+    border-radius: 5px;
+
+    text-decoration: none;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    transition: 0.25s ease;
+
+    text-align: center;
+}
+
+
+/* VIEW BUTTON */
+.view-property-button {
+    background: #3D4817;
+    color: #FFFFFF;
+}
+
+.view-property-button:hover {
+    background: #536322;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+
+/* EDIT BUTTON */
+.edit-property-button {
+    background: #CC9AA1;
+    color: #312537;
+}
+
+.edit-property-button:hover {
+    background: #7E5867;
+    color: #FFFFFF;
+}
+
+
+/* DELETE BUTTON */
+.delete-property-button {
+    background: #7E5867;
+    color: #FFFFFF;
+}
+
+.delete-property-button:hover {
+    background: #312537;
+    color: #FFFFFF;
+}
+
+
+        /* =========================
+           REQUESTS
+        ========================= */
+
+        .request-item {
+            padding: 13px 0;
+
+            border-bottom:
+                1px solid #E8E1E0;
+        }
+
+
+        .request-item:last-child {
+            border-bottom: none;
+        }
+
+
+        .request-top {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 8px;
+        }
+
+
+        .student-name {
+            color: #312537;
+
+            font-size: 13px;
+
+            font-weight: 800;
+        }
+
+
+        .request-property {
+            color: #7E5867;
+
+            font-size: 11px;
+
+            margin-top: 4px;
+        }
+
+
+        .request-type {
+            color: #312537;
+
+            font-size: 10px;
+
+            margin-top: 5px;
+        }
+
+
+        /* =========================
+           REQUEST STATUS
+        ========================= */
+
+        .status {
+            padding: 5px 8px;
+
+            border-radius: 6px;
+
+            font-size: 9px;
+
+            font-weight: 800;
+        }
+
+
+        .status-pending {
+            background: #F4E7C7;
+
+            color: #7A5A18;
+        }
+
+
+        .status-accepted {
+            background: #E5E9D7;
+
+            color: #3D4817;
+        }
+
+
+        .status-rejected {
+            background: #F0E2E5;
+
+            color: #7E5867;
+        }
+
+
+        /* =========================
+           MANAGE REQUEST BUTTON
+        ========================= */
+
+        .manage-request-button {
+            display: inline-block;
+
+            margin-top: 8px;
+
+            padding: 6px 10px;
+
+            background: #CC9AA1;
+
+            color: #312537;
+
+            text-decoration: none;
+
+            border-radius: 5px;
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            transition: 0.25s ease;
+        }
+
+
+        .manage-request-button:hover {
+            background: #7E5867;
+
+            color: #FFFFFF;
+        }
+
+
+        /* =========================
+           EMPTY STATE
+        ========================= */
+
+        .empty {
+            text-align: center;
+
+            padding: 25px 10px;
+
+            color: #7E5867;
+
+            font-size: 12px;
+        }
+
+
+        /* =========================
+           CARD BUTTON
+        ========================= */
+
+        .card-button {
+            display: block;
+
+            width: 100%;
+
+            text-align: center;
+
+            text-decoration: none;
+
+            margin-top: 13px;
+
+            padding: 9px;
+
+            background: #7E5867;
+
+            color: #FFFFFF;
+
+            border-radius: 7px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            transition: 0.25s ease;
+        }
+
+
+        .card-button:hover {
+            background: #312537;
+
+            transform: translateY(-1px);
+        }
+
+
+        .add-button {
+            background: #3D4817;
+        }
+
+
+        .add-button:hover {
+            background: #312537;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1000px) {
+
+            .sidebar {
+                width: 210px;
+            }
+
+
+            .main-content {
+                margin-left: 210px;
+
+                width: calc(100% - 210px);
+
+                padding: 25px;
+            }
+
+
+            .stats-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .dashboard {
+                display: block;
+            }
+
+
+            .sidebar {
+                position: relative;
+
+                width: 100%;
+
+                height: auto;
+
+                padding: 18px;
+            }
+
+
+            .logo {
+                margin-bottom: 18px;
+            }
+
+
+            .nav {
+                flex-direction: row;
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+
+            .nav a {
+                padding: 8px 10px;
+
+                font-size: 11px;
+            }
+
+
+            .logout {
+                margin-top: 15px;
+            }
+
+
+            .main-content {
+                margin-left: 0;
+
+                width: 100%;
+
+                padding: 20px 14px;
+            }
+
+
+            .topbar {
+                align-items: flex-start;
+
+                gap: 15px;
+            }
+
+
+            .topbar h2 {
+                font-size: 20px;
+            }
+
+
+            .profile {
+                padding: 6px 9px;
+            }
+
+
+            .profile span {
+                display: none;
+            }
+
+
+            .welcome-card {
+                padding: 20px;
+            }
+
+
+            .welcome-card h1 {
+                font-size: 20px;
+            }
+
+
+            .welcome-icon {
+                font-size: 38px;
+            }
+
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .property-actions {
+                flex-wrap: wrap;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="dashboard">
+
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="logo">
+
+            <h1>
+                Campus<span>Crib</span>
+            </h1>
+
+            <p>
+                Landlord Portal
+            </p>
+
+        </div>
+
+
+        <nav class="nav">
+
+
+            <a
+                href="{% url 'landlord_dashboard' %}"
+                class="active"
+            >
+                🏠 Dashboard
+            </a>
+
+
+            <a
+                href="{% url 'add_property' %}"
+            >
+                ➕ Add Property
+            </a>
+
+
+            <a
+                href="{% url 'browse_properties' %}"
+            >
+                🔍 Browse Properties
+            </a>
+
+
+        </nav>
+
+
+        <div class="logout">
+
+            <a href="{% url 'logout' %}">
+                🚪 Logout
+            </a>
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOP BAR -->
+
+        <div class="topbar">
+
+
+            <div>
+
+                <h2>
+                    Landlord Dashboard
+                </h2>
+
+                <p>
+                    Manage your properties and student requests.
+                </p>
+
+            </div>
+
+
+            <div class="profile">
+
+
+                <div class="avatar">
+
+                    {{ request.user.username|first|upper }}
+
+                </div>
+
+
+                <span>
+
+                    {{ request.user.username }}
+
+                </span>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =========================
+             WELCOME
+        ========================== -->
+
+        <section class="welcome-card">
+
+
+            <div>
+
+                <h1>
+                    Welcome back,
+                    {{ request.user.username }}! 👋
+                </h1>
+
+                <p>
+                    Here's an overview of your CampusCrib properties.
+                </p>
+
+            </div>
+
+
+            <div class="welcome-icon">
+                🏠
+            </div>
+
+
+        </section>
+
+
+        <!-- =========================
+             STATISTICS
+        ========================== -->
+
+        <div class="section-heading">
+
+            <h3>
+                Property Overview
+            </h3>
+
+        </div>
+
+
+        <section class="stats-grid">
+
+
+            <!-- TOTAL PROPERTIES -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🏠
+                </div>
+
+                <div class="stat-info">
+
+                    <span>
+                        Total Properties
+                    </span>
+
+                    <strong>
+                        {{ total_properties }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- AVAILABLE -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    ✅
+                </div>
+
+                <div class="stat-info">
+
+                    <span>
+                        Available
+                    </span>
+
+                    <strong>
+                        {{ available_properties }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- UNAVAILABLE -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🔒
+                </div>
+
+                <div class="stat-info">
+
+                    <span>
+                        Unavailable
+                    </span>
+
+                    <strong>
+                        {{ unavailable_properties }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- TOTAL REQUESTS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📩
+                </div>
+
+                <div class="stat-info">
+
+                    <span>
+                        Total Requests
+                    </span>
+
+                    <strong>
+                        {{ total_requests }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- PENDING -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    ⏳
+                </div>
+
+                <div class="stat-info">
+
+                    <span>
+                        Pending
+                    </span>
+
+                    <strong>
+                        {{ pending_requests }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACCEPTED -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    ⭐
+                </div>
+
+                <div class="stat-info">
+
+                    <span>
+                        Accepted
+                    </span>
+
+                    <strong>
+                        {{ accepted_requests }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =========================
+             LOWER CONTENT
+        ========================== -->
+
+        <section class="content-grid">
+
+
+            <!-- =========================
+                 MY PROPERTIES
+            ========================== -->
+
+            <div class="dashboard-card">
+
+
+                <div class="section-heading">
+
+                    <h3>
+                        My Properties
+                    </h3>
+
+                </div>
+
+
+                {% for property in properties %}
+
+
+                    <div class="property-item">
+
+
+                        {% with first_image=property.images.first %}
+
+
+                            {% if first_image %}
+
+
+                                <img
+                                    src="{{ first_image.image.url }}"
+                                    alt="{{ property.title }}"
+                                    class="property-image"
+                                >
+
+
+                            {% else %}
+
+
+                                <div class="no-image">
+
+                                    No Image
+
+                                </div>
+
+
+                            {% endif %}
+
+
+                        {% endwith %}
+
+
+                        <div class="property-details">
+
+
+                            <h4>
+                                {{ property.title }}
+                            </h4>
+
+
+                            <p>
+                                📍 {{ property.location }}
+                            </p>
+
+
+                            <p class="rent">
+                                KSh {{ property.rent }}
+                            </p>
+
+
+                            {% if property.is_available %}
+
+
+                                <span
+                                    class="availability available"
+                                >
+                                    Available
+                                </span>
+
+
+                            {% else %}
+
+
+                                <span
+                                    class="availability unavailable"
+                                >
+                                    Unavailable
+                                </span>
+
+
+                            {% endif %}
+
+
+                            <!-- PROPERTY ACTIONS -->
+
+                            <div class="property-actions">
+
+                                <a
+    href="{% url 'property_detail' property.id %}"
+    class="view-property-button"
+>
+    👁️ View
+</a>
+
+<a
+    href="{% url 'edit_property' property.id %}"
+    class="edit-property-button"
+>
+    ✏️ Edit
+</a>
+
+<a
+    href="{% url 'delete_property' property.id %}"
+    class="delete-property-button"
+>
+    🗑️ Delete
+</a>
+
+
+                               
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                {% empty %}
+
+
+                    <div class="empty">
+
+                        You haven't added any properties yet.
+
+                    </div>
+
+
+                {% endfor %}
+
+
+                <a
+                    href="{% url 'add_property' %}"
+                    class="card-button add-button"
+                >
+                    + Add New Property
+                </a>
+
+
+            </div>
+
+
+            <!-- =========================
+                 RECENT REQUESTS
+            ========================== -->
+
+            <div class="dashboard-card">
+
+
+                <div class="section-heading">
+
+                    <h3>
+                        Recent Requests
+                    </h3>
+
+                </div>
+
+
+                {% for property_request in requests %}
+
+
+                    <div class="request-item">
+
+
+                        <!-- STUDENT + STATUS -->
+
+                        <div class="request-top">
+
+
+                            <span class="student-name">
+
+                                {{ property_request.student.username }}
+
+                            </span>
+
+
+                            {% if property_request.status == 'PENDING' %}
+
+
+                                <span
+                                    class="status status-pending"
+                                >
+                                    Pending
+                                </span>
+
+
+                            {% elif property_request.status == 'ACCEPTED' %}
+
+
+                                <span
+                                    class="status status-accepted"
+                                >
+                                    Accepted
+                                </span>
+
+
+                            {% elif property_request.status == 'REJECTED' %}
+
+
+                                <span
+                                    class="status status-rejected"
+                                >
+                                    Rejected
+                                </span>
+
+
+                            {% else %}
+
+
+                                <span class="status">
+
+                                    {{ property_request.status }}
+
+                                </span>
+
+
+                            {% endif %}
+
+
+                        </div>
+
+
+                        <!-- PROPERTY -->
+
+                        <div class="request-property">
+
+                            🏠
+                            {{ property_request.property.title }}
+
+                        </div>
+
+
+                        <!-- REQUEST TYPE -->
+
+                        <div class="request-type">
+
+                            Request:
+
+                            <strong>
+
+                                {{ property_request.get_request_type_display }}
+
+                            </strong>
+
+                        </div>
+
+
+                        <!-- MANAGE -->
+
+                        <a
+                            href="{% url 'manage_request' property_request.id %}"
+                            class="manage-request-button"
+                        >
+                            View & Manage →
+                        </a>
+
+
+                    </div>
+
+
+                {% empty %}
+
+
+                    <div class="empty">
+
+                        No student requests yet.
+
+                    </div>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,494 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Manage Request | CampusCrib</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #CBC1BF;
+            min-height: 100vh;
+            padding: 30px 20px;
+            color: #312537;
+        }
+
+        .page {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        .brand {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 800;
+            color: #312537;
+            margin-bottom: 5px;
+        }
+
+        .brand span {
+            color: #CC9AA1;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7E5867;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        /* CARD */
+
+        .request-card {
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 28px;
+            border: 1px solid #E1D9D8;
+            box-shadow:
+                0 10px 25px rgba(49, 37, 55, 0.10);
+        }
+
+        .request-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .request-heading h2 {
+            color: #312537;
+            font-size: 21px;
+        }
+
+        /* STATUS */
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .pending {
+            background: #F4E7C7;
+            color: #7A5A18;
+        }
+
+        .accepted {
+            background: #E5E9D7;
+            color: #3D4817;
+        }
+
+        .rejected {
+            background: #F0E2E5;
+            color: #7E5867;
+        }
+
+        /* INFORMATION */
+
+        .info-section {
+            background: #F4F0EF;
+            border-radius: 11px;
+            padding: 17px;
+            margin-bottom: 15px;
+            border-left: 4px solid #CC9AA1;
+        }
+
+        .info-label {
+            color: #7E5867;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            color: #312537;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .message-section {
+            background: #F4F0EF;
+            border-radius: 11px;
+            padding: 17px;
+            margin-top: 15px;
+            margin-bottom: 25px;
+            border-left: 4px solid #7E5867;
+        }
+
+        .message-text {
+            color: #6F5A63;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .no-message {
+            color: #7E5867;
+            font-size: 12px;
+            font-style: italic;
+        }
+
+        /* ACTIONS */
+
+        .action-title {
+            color: #312537;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-form {
+            flex: 1;
+        }
+
+        .button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .accept-button {
+            background: #3D4817;
+            color: #FFFFFF;
+        }
+
+        .accept-button:hover {
+            background: #312537;
+            transform: translateY(-2px);
+        }
+
+        .reject-button {
+            background: #7E5867;
+            color: #FFFFFF;
+        }
+
+        .reject-button:hover {
+            background: #312537;
+            transform: translateY(-2px);
+        }
+
+        .back-button {
+            display: block;
+            width: 100%;
+            margin-top: 12px;
+            padding: 11px;
+            background: #312537;
+            color: #FFFFFF;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.25s ease;
+        }
+
+        .back-button:hover {
+            background: #7E5867;
+        }
+
+        /* CURRENT STATUS */
+
+        .already-processed {
+            background: #F4F0EF;
+            padding: 15px;
+            border-radius: 9px;
+            text-align: center;
+            color: #7E5867;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 550px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            .request-card {
+                padding: 20px 16px;
+            }
+
+            .request-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+
+    <div class="brand">
+        Campus<span>Crib</span>
+    </div>
+
+    <p class="subtitle">
+        Student Property Request
+    </p>
+
+
+    <div class="request-card">
+
+
+        <!-- REQUEST HEADER -->
+
+        <div class="request-heading">
+
+            <h2>
+                Request Details
+            </h2>
+
+
+            {% if property_request.status == 'PENDING' %}
+
+                <span class="status pending">
+                    Pending
+                </span>
+
+            {% elif property_request.status == 'ACCEPTED' %}
+
+                <span class="status accepted">
+                    Accepted
+                </span>
+
+            {% elif property_request.status == 'REJECTED' %}
+
+                <span class="status rejected">
+                    Rejected
+                </span>
+
+            {% else %}
+
+                <span class="status">
+                    {{ property_request.get_status_display }}
+                </span>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- STUDENT -->
+
+        <div class="info-section">
+
+            <div class="info-label">
+                Student
+            </div>
+
+            <div class="info-value">
+                {{ property_request.student.username }}
+            </div>
+
+        </div>
+
+
+        <!-- PROPERTY -->
+
+        <div class="info-section">
+
+            <div class="info-label">
+                Property
+            </div>
+
+            <div class="info-value">
+                {{ property_request.property.title }}
+            </div>
+
+        </div>
+
+
+        <!-- LOCATION -->
+
+        <div class="info-section">
+
+            <div class="info-label">
+                Location
+            </div>
+
+            <div class="info-value">
+                📍 {{ property_request.property.location }}
+            </div>
+
+        </div>
+
+
+        <!-- REQUEST TYPE -->
+
+        <div class="info-section">
+
+            <div class="info-label">
+                Request Type
+            </div>
+
+            <div class="info-value">
+                {{ property_request.get_request_type_display }}
+            </div>
+
+        </div>
+
+
+        <!-- MESSAGE -->
+
+        <div class="message-section">
+
+            <div class="info-label">
+                Student Message
+            </div>
+
+
+            {% if property_request.message %}
+
+                <div class="message-text">
+                    {{ property_request.message }}
+                </div>
+
+            {% else %}
+
+                <div class="no-message">
+                    The student did not include a message.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ACTIONS -->
+
+        {% if property_request.status == 'PENDING' %}
+
+            <div class="action-title">
+                Respond to this request
+            </div>
+
+
+            <div class="actions">
+
+
+                <form
+                    method="POST"
+                    class="action-form"
+                >
+
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="action"
+                        value="accept"
+                    >
+
+                    <button
+                        type="submit"
+                        class="button accept-button"
+                    >
+                        ✅ Accept Request
+                    </button>
+
+                </form>
+
+
+                <form
+                    method="POST"
+                    class="action-form"
+                >
+
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="action"
+                        value="reject"
+                    >
+
+                    <button
+                        type="submit"
+                        class="button reject-button"
+                    >
+                        ❌ Reject Request
+                    </button>
+
+                </form>
+
+
+            </div>
+
+
+        {% else %}
+
+            <div class="already-processed">
+
+                This request has already been
+                <strong>
+                    {{ property_request.get_status_display|lower }}
+                </strong>.
+
+            </div>
+
+        {% endif %}
+
+
+        <a
+            href="{% url 'landlord_dashboard' %}"
+            class="back-button"
+        >
+            ← Back to Dashboard
+        </a>
+
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>

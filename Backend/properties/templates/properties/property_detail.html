@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>{{ property.title }} | CampusCrib</title>
+
+
+<style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: #CBC1BF;
+        min-height: 100vh;
+        padding: 25px 20px;
+        color: #312537;
+    }
+
+    .page {
+        max-width: 1050px;
+        margin: auto;
+    }
+
+
+    /* ============================= */
+    /* HEADER */
+    /* ============================= */
+
+    .brand {
+        text-align: center;
+        font-size: 34px;
+        font-weight: 800;
+        color: #312537;
+        margin-bottom: 25px;
+    }
+
+    .brand span {
+        color: #CC9AA1;
+    }
+
+
+    /* ============================= */
+    /* MESSAGE */
+    /* ============================= */
+
+    .message {
+        max-width: 1050px;
+        margin: 0 auto 18px auto;
+        padding: 13px 18px;
+        background: #3D4817;
+        color: #FFFFFF;
+        border-radius: 9px;
+        font-weight: 600;
+        font-size: 13px;
+        box-shadow: 0 4px 12px rgba(49, 37, 55, 0.12);
+        text-align: center;
+    }
+
+
+    /* ============================= */
+    /* MAIN PROPERTY CARD */
+    /* ============================= */
+
+    .property-container {
+        max-width: 1000px;
+        margin: auto;
+        background: #FFFFFF;
+        border-radius: 16px;
+        padding: 25px;
+        box-shadow: 0 12px 30px rgba(49, 37, 55, 0.10);
+        border: 1px solid #BEB3B1;
+    }
+
+
+    .property-title {
+        color: #312537;
+        font-size: 30px;
+        margin-bottom: 6px;
+    }
+
+
+    .location {
+        color: #7E5867;
+        font-size: 14px;
+        margin-bottom: 24px;
+    }
+
+
+    /* ============================= */
+    /* SECTION TITLES */
+    /* ============================= */
+
+    .section-title {
+        color: #312537;
+        font-size: 19px;
+        margin-bottom: 12px;
+        padding-bottom: 7px;
+        border-bottom: 2px solid #CC9AA1;
+    }
+
+
+    /* ============================= */
+    /* PROPERTY PHOTOS */
+    /* ============================= */
+
+    .image-gallery {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        grid-template-rows: 190px 190px;
+        gap: 10px;
+        margin-bottom: 28px;
+    }
+
+
+    .image-gallery img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 11px;
+        border: 2px solid #CBC1BF;
+        display: block;
+        transition: 0.3s;
+    }
+
+
+    .image-gallery img:hover {
+        transform: scale(1.02);
+        box-shadow: 0 7px 16px rgba(49, 37, 55, 0.14);
+    }
+
+
+    .image-gallery img:first-child {
+        grid-row: span 2;
+    }
+
+
+    .no-images {
+        background: #E2D9D7;
+        padding: 20px;
+        border-radius: 9px;
+        color: #7E5867;
+        margin-bottom: 25px;
+        font-size: 13px;
+    }
+
+
+    /* ============================= */
+    /* PROPERTY INFORMATION CARDS */
+    /* ============================= */
+
+    .property-info-cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 28px;
+    }
+
+
+    .info-card {
+        background: #FFFFFF;
+        border: 1px solid #E3D9D8;
+        border-radius: 12px;
+        padding: 15px 13px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 88px;
+        box-shadow: 0 4px 12px rgba(49, 37, 55, 0.07);
+        transition: all 0.25s ease;
+    }
+
+
+    .info-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 7px 18px rgba(49, 37, 55, 0.12);
+    }
+
+
+    .info-icon {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        border-radius: 10px;
+        background: #CBC1BF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+
+
+    .info-content {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+
+    .info-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        color: #7E5867;
+        font-weight: 700;
+    }
+
+
+    .info-content strong {
+        font-size: 15px;
+        color: #312537;
+    }
+
+
+    .info-content small {
+        font-size: 10px;
+        color: #8A7A80;
+    }
+
+
+    .rent-value {
+        color: #7E5867 !important;
+    }
+
+
+    .available-text {
+        color: #3D4817 !important;
+    }
+
+
+    .unavailable-text {
+        color: #7E5867 !important;
+    }
+
+
+    /* ============================= */
+    /* RATING CARD */
+    /* ============================= */
+
+    .rating-card {
+        background: linear-gradient(
+            135deg,
+            #312537,
+            #7E5867
+        );
+        border-radius: 13px;
+        padding: 18px 20px;
+        margin-bottom: 28px;
+        color: #FFFFFF;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+
+    .rating-card-content {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+
+    .rating-card-title {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.9px;
+        font-weight: 700;
+        color: #CC9AA1;
+    }
+
+
+    .rating-card-heading {
+        font-size: 18px;
+        font-weight: 800;
+    }
+
+
+    .rating-card-description {
+        font-size: 12px;
+        color: #E8DDE0;
+    }
+
+
+    .rating-display {
+        text-align: center;
+        min-width: 140px;
+    }
+
+
+    .rating-stars {
+        color: #CC9AA1;
+        font-size: 22px;
+        letter-spacing: 2px;
+        margin-bottom: 3px;
+    }
+
+
+    .rating-number {
+        font-size: 16px;
+        font-weight: 800;
+        color: #FFFFFF;
+    }
+
+
+    .rating-count {
+        font-size: 11px;
+        color: #E8DDE0;
+        margin-left: 3px;
+    }
+
+
+    .no-rating-text {
+        color: #E8DDE0;
+        font-size: 12px;
+        font-style: italic;
+    }
+
+
+    /* ============================= */
+    /* DESCRIPTION */
+    /* ============================= */
+
+    .description {
+        background: #F4F0EF;
+        padding: 18px;
+        border-radius: 11px;
+        line-height: 1.7;
+        color: #6F5A63;
+        margin-bottom: 25px;
+        border-left: 4px solid #CC9AA1;
+        font-size: 13px;
+    }
+
+
+    /* ============================= */
+    /* AMENITIES */
+    /* ============================= */
+
+    .amenities {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        background: #F4F0EF;
+        padding: 18px;
+        border-radius: 11px;
+        color: #6F5A63;
+        line-height: 1.6;
+        margin-bottom: 25px;
+        border-left: 4px solid #7E5867;
+        font-size: 13px;
+    }
+
+
+    /* ============================= */
+    /* VIDEOS */
+    /* ============================= */
+
+    .video-gallery {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+
+    video {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 10px;
+        background: #312537;
+    }
+
+
+    /* ============================= */
+    /* LANDLORD */
+    /* ============================= */
+
+    .landlord-card {
+        background: #F4F0EF;
+        padding: 18px;
+        border-radius: 11px;
+        margin-bottom: 25px;
+        border-left: 4px solid #7E5867;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+
+    .landlord-icon {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+        border-radius: 50%;
+        background: #CC9AA1;
+        color: #312537;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+
+
+    .landlord-info {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+
+    .landlord-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        color: #7E5867;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+    }
+
+
+    .landlord-name {
+        color: #312537;
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+
+    /* ============================= */
+    /* BUTTONS */
+    /* ============================= */
+
+    .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+
+    .button {
+        flex: 1;
+        min-width: 180px;
+        padding: 12px;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        transition: 0.3s;
+    }
+
+
+    .request-button {
+        background: #7E5867;
+        color: #FFFFFF;
+    }
+
+
+    .request-button:hover {
+        background: #312537;
+        transform: translateY(-2px);
+    }
+
+
+    .back-button {
+        background: #312537;
+        color: #FFFFFF;
+    }
+
+
+    .back-button:hover {
+        background: #7E5867;
+        transform: translateY(-2px);
+    }
+
+
+    /* ============================= */
+    /* FOOTER */
+    /* ============================= */
+
+    footer {
+        text-align: center;
+        color: #7E5867;
+        margin-top: 25px;
+        font-size: 11px;
+    }
+
+
+    /* ============================= */
+    /* TABLET */
+    /* ============================= */
+
+    @media (max-width: 950px) {
+
+        .page {
+            max-width: 900px;
+        }
+
+        .property-container {
+            max-width: 850px;
+        }
+
+        .property-info-cards {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .image-gallery {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 250px 170px;
+        }
+
+        .image-gallery img:first-child {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        .rating-card {
+            align-items: flex-start;
+        }
+
+    }
+
+
+    /* ============================= */
+    /* MOBILE */
+    /* ============================= */
+
+    @media (max-width: 600px) {
+
+        body {
+            padding: 18px 10px;
+        }
+
+        .page {
+            width: 100%;
+        }
+
+        .property-container {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+        }
+
+        .brand {
+            font-size: 29px;
+            margin-bottom: 20px;
+        }
+
+        .property-title {
+            font-size: 25px;
+        }
+
+        .location {
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .image-gallery {
+            grid-template-columns: 1fr;
+            grid-template-rows: auto;
+            gap: 8px;
+        }
+
+        .image-gallery img,
+        .image-gallery img:first-child {
+            grid-column: auto;
+            grid-row: auto;
+            height: 210px;
+        }
+
+        .property-info-cards {
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .info-card {
+            min-height: 75px;
+            padding: 12px;
+        }
+
+        .rating-card {
+            flex-direction: column;
+            align-items: stretch;
+            text-align: center;
+            padding: 17px;
+        }
+
+        .rating-display {
+            min-width: 0;
+        }
+
+        .video-gallery {
+            grid-template-columns: 1fr;
+        }
+
+        video {
+            height: 220px;
+        }
+
+        .landlord-card {
+            align-items: flex-start;
+        }
+
+        .button {
+            min-width: 100%;
+        }
+
+    }
+
+</style>
+
+</head>
+
+
+<body>
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="message">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <div class="page">
+
+        <div class="brand">
+            Campus<span>Crib</span>
+        </div>
+
+
+        <div class="property-container">
+
+            <!-- PROPERTY TITLE -->
+
+            <h1 class="property-title">
+                {{ property.title }}
+            </h1>
+
+            <p class="location">
+                📍 {{ property.location }}
+            </p>
+
+
+            <!-- PROPERTY PHOTOS -->
+
+            <h2 class="section-title">
+                Property Photos
+            </h2>
+
+
+            {% if property.images.all %}
+
+                <div class="image-gallery">
+
+                    {% for image in property.images.all %}
+
+                        <img
+                            src="{{ image.image.url }}"
+                            alt="{{ property.title }}"
+                        >
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="no-images">
+                    No photos have been uploaded for this property yet.
+                </div>
+
+            {% endif %}
+
+
+            <!-- PROPERTY INFORMATION -->
+
+            <h2 class="section-title">
+                Property Information
+            </h2>
+
+
+            <div class="property-info-cards">
+
+                <!-- RENT -->
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+                        💰
+                    </div>
+
+                    <div class="info-content">
+
+                        <span class="info-label">
+                            Monthly Rent
+                        </span>
+
+                        <strong class="rent-value">
+                            KSh {{ property.rent }}
+                        </strong>
+
+                        <small>
+                            Per month
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HOUSE TYPE -->
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+                        🏠
+                    </div>
+
+                    <div class="info-content">
+
+                        <span class="info-label">
+                            House Type
+                        </span>
+
+                        <strong>
+                            {{ property.get_house_type_display }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BEDROOMS / BEDS -->
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+                        🛏️
+                    </div>
+
+                    <div class="info-content">
+
+                        {% if property.house_type == 'HOSTEL_ROOM' %}
+
+                            <span class="info-label">
+                                Number of Beds
+                            </span>
+
+                            <strong>
+                                {{ property.number_of_beds }}
+                            </strong>
+
+                        {% else %}
+
+                            <span class="info-label">
+                                Bedrooms
+                            </span>
+
+                            <strong>
+                                {{ property.bedrooms }}
+                            </strong>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- AVAILABILITY -->
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+
+                        {% if property.is_available %}
+                            ✅
+                        {% else %}
+                            ❌
+                        {% endif %}
+
+                    </div>
+
+                    <div class="info-content">
+
+                        <span class="info-label">
+                            Availability
+                        </span>
+
+                        {% if property.is_available %}
+
+                            <strong class="available-text">
+                                Available
+                            </strong>
+
+                            <small>
+                                Ready for requests
+                            </small>
+
+                        {% else %}
+
+                            <strong class="unavailable-text">
+                                Not Available
+                            </strong>
+
+                            <small>
+                                Currently occupied
+                            </small>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROPERTY RATING -->
+
+            <h2 class="section-title">
+                Property Rating
+            </h2>
+
+
+            <div class="rating-card">
+
+                <div class="rating-card-content">
+
+                    <span class="rating-card-title">
+                        Student Reviews
+                    </span>
+
+                    <span class="rating-card-heading">
+                        What students think about this property
+                    </span>
+
+                    <span class="rating-card-description">
+                        Ratings are based on students who have viewed
+                        this property.
+                    </span>
+
+                </div>
+
+
+                <div class="rating-display">
+
+                    {% if property.average_rating %}
+
+                        <div class="rating-stars">
+
+                            {% for star in "12345" %}
+
+                                {% if forloop.counter <= property.average_rating %}
+                                    ★
+                                {% else %}
+                                    ☆
+                                {% endif %}
+
+                            {% endfor %}
+
+                        </div>
+
+                        <span class="rating-number">
+                            {{ property.average_rating|floatformat:1 }}
+                        </span>
+
+                        <span class="rating-count">
+                            ({{ property.rating_count }}
+                            rating{{ property.rating_count|pluralize }})
+                        </span>
+
+                    {% else %}
+
+                        <span class="no-rating-text">
+                            No ratings yet
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <h2 class="section-title">
+                Description
+            </h2>
+
+
+            <div class="description">
+
+                {{ property.description }}
+
+            </div>
+
+
+            <!-- AMENITIES -->
+
+            <h2 class="section-title">
+                Amenities
+            </h2>
+
+
+            <div class="amenities">
+
+                {{ property.amenities }}
+
+            </div>
+
+
+            <!-- VIDEOS -->
+
+            <h2 class="section-title">
+                Property Videos
+            </h2>
+
+
+            {% if property.videos.all %}
+
+                <div class="video-gallery">
+
+                    {% for video in property.videos.all %}
+
+                        <video controls>
+
+                            <source
+                                src="{{ video.video.url }}"
+                                type="video/mp4"
+                            >
+
+                            Your browser does not support video playback.
+
+                        </video>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="no-images">
+                    No videos have been uploaded for this property yet.
+                </div>
+
+            {% endif %}
+
+
+            <!-- LANDLORD -->
+
+            <h2 class="section-title">
+                Landlord
+            </h2>
+
+
+            <div class="landlord-card">
+
+                <div class="landlord-icon">
+                    👤
+                </div>
+
+                <div class="landlord-info">
+
+                    <span class="landlord-label">
+                        Listed by
+                    </span>
+
+                    <span class="landlord-name">
+                        {{ property.landlord.username }}
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="actions">
+
+                <a
+                    href="{% url 'browse_properties' %}"
+                    class="button back-button"
+                >
+                    ← Back to Properties
+                </a>
+
+
+                <a
+                    href="{% url 'create_request' property.id %}"
+                    class="button request-button"
+                >
+                    Request This Property
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <footer>
+            © 2026 CampusCrib. All rights reserved.
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
