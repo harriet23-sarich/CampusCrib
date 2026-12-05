@@ -282,6 +282,52 @@
         }
 
     }
+    .image-count {
+    margin-top: 12px;
+    font-weight: 600;
+    color: #312537;
+}
+
+.image-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.preview-item {
+    position: relative;
+    min-width: 0;
+}
+
+.preview-item img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #7E5867;
+    display: block;
+}
+
+.remove-image {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: #312537;
+    color: white;
+    font-size: 16px;
+    line-height: 26px;
+}
+
+.remove-image:hover {
+    background: #7E5867;
+    transform: none;
+}
 
 </style>
 
@@ -334,23 +380,30 @@
 
 
             <!-- PROPERTY PHOTOS -->
-            <div class="upload-section">
+<div class="upload-section">
 
-                <h3>Property Photos</h3>
+    <h3>Property Photos</h3>
 
-                <p>
-                    Upload clear photos of the rooms and other facilities.
-                    You can select multiple photos.
-                </p>
+    <p>
+        Upload clear photos of the rooms and other facilities.
+        You can select photos in multiple batches.
+    </p>
 
-                <input
-                    type="file"
-                    name="images"
-                    accept="image/*"
-                    multiple
-                >
+    <input
+        type="file"
+        id="propertyImages"
+        name="images"
+        accept="image/*"
+        multiple
+    >
 
-            </div>
+    <p id="imageCount" class="image-count">
+        No photos selected yet.
+    </p>
+
+    <div id="imagePreview" class="image-preview"></div>
+
+</div>
 
 
             <!-- PROPERTY VIDEOS -->
@@ -389,6 +442,95 @@
         © 2026 CampusCrib. All rights reserved.
 
     </div>
+
+
+<script>
+    const imageInput = document.getElementById('propertyImages');
+    const imagePreview = document.getElementById('imagePreview');
+    const imageCount = document.getElementById('imageCount');
+
+    let selectedImages = [];
+
+    imageInput.addEventListener('change', function () {
+
+        const newImages = Array.from(this.files);
+
+        newImages.forEach(image => {
+
+            const alreadySelected = selectedImages.some(
+                existingImage =>
+                    existingImage.name === image.name &&
+                    existingImage.size === image.size &&
+                    existingImage.lastModified === image.lastModified
+            );
+
+            if (!alreadySelected) {
+                selectedImages.push(image);
+            }
+
+        });
+
+        updateImagePreview();
+
+    });
+
+    function updateImagePreview() {
+
+        const dataTransfer = new DataTransfer();
+
+        selectedImages.forEach(image => {
+            dataTransfer.items.add(image);
+        });
+
+        imageInput.files = dataTransfer.files;
+
+        imagePreview.innerHTML = '';
+
+        imageCount.textContent =
+            selectedImages.length === 1
+                ? '1 photo selected'
+                : `${selectedImages.length} photos selected`;
+
+        selectedImages.forEach((image, index) => {
+
+            const reader = new FileReader();
+
+            reader.onload = function (event) {
+
+                const item = document.createElement('div');
+                item.className = 'preview-item';
+
+                const img = document.createElement('img');
+                img.src = event.target.result;
+                img.alt = image.name;
+
+                const removeButton = document.createElement('button');
+                removeButton.type = 'button';
+                removeButton.className = 'remove-image';
+                removeButton.textContent = '×';
+                removeButton.setAttribute('aria-label', 'Remove ' + image.name);
+
+                removeButton.addEventListener('click', function () {
+
+                    selectedImages.splice(index, 1);
+
+                    updateImagePreview();
+
+                });
+
+                item.appendChild(img);
+                item.appendChild(removeButton);
+
+                imagePreview.appendChild(item);
+
+            };
+
+            reader.readAsDataURL(image);
+
+        });
+
+    }
+</script>
 
 </body>
 

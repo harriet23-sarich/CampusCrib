@@ -1,15 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Request Property | CampusCrib</title>
 
     <style>
-
         * {
             margin: 0;
             padding: 0;
@@ -18,74 +17,68 @@
 
         body {
             font-family: 'Segoe UI', Arial, sans-serif;
-            background: #064E3B;
+            background: #CBC1BF;
             min-height: 100vh;
             padding: 30px 20px;
-            color: #263B35;
+            color: #312537;
         }
 
         .page {
             max-width: 850px;
+            width: 100%;
             margin: auto;
         }
-
-        /* HEADER */
 
         .brand {
             text-align: center;
             font-size: 36px;
             font-weight: 800;
-            color: #FFD6A5;
+            color: #312537;
             margin-bottom: 30px;
         }
 
         .brand span {
-            color: #D97745;
+            color: #CC9AA1;
         }
 
-        /* MAIN CARD */
-
         .request-container {
-            background: #FFD6A5;
+            background: #FFFFFF;
             border-radius: 20px;
             padding: 35px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 15px 40px rgba(49, 37, 55, 0.12);
+            border: 1px solid rgba(126, 88, 103, 0.15);
         }
 
         .request-title {
-            color: #064E3B;
+            color: #312537;
             font-size: 32px;
             margin-bottom: 10px;
         }
 
         .subtitle {
-            color: #604A35;
+            color: #7E5867;
             margin-bottom: 25px;
             line-height: 1.6;
         }
 
-        /* PROPERTY SUMMARY */
-
         .property-summary {
-            background: #F8F1E7;
-            border-left: 5px solid #D97745;
+            background: #F8F1F2;
+            border-left: 5px solid #CC9AA1;
             border-radius: 10px;
             padding: 20px;
             margin-bottom: 30px;
         }
 
         .property-summary h2 {
-            color: #064E3B;
-            margin-bottom: 8px;
+            color: #312537;
+            margin-bottom: 10px;
             font-size: 22px;
         }
 
         .property-summary p {
-            color: #604A35;
-            margin-bottom: 5px;
+            color: #7E5867;
+            margin-bottom: 7px;
         }
-
-        /* FORM */
 
         .form-group {
             margin-bottom: 22px;
@@ -93,7 +86,7 @@
 
         .form-group label {
             display: block;
-            color: #064E3B;
+            color: #312537;
             font-weight: 700;
             margin-bottom: 8px;
         }
@@ -101,10 +94,10 @@
         .form-control {
             width: 100%;
             padding: 14px;
-            border: 2px solid #E7C98B;
+            border: 1.5px solid #CBC1BF;
             border-radius: 10px;
-            background: #F8F1E7;
-            color: #263B35;
+            background: #FAF8F8;
+            color: #312537;
             font-size: 15px;
             font-family: inherit;
             outline: none;
@@ -112,8 +105,9 @@
         }
 
         .form-control:focus {
-            border-color: #D97745;
-            box-shadow: 0 0 0 3px rgba(217, 119, 69, 0.15);
+            border-color: #7E5867;
+            box-shadow: 0 0 0 3px rgba(126, 88, 103, 0.12);
+            background: #FFFFFF;
         }
 
         textarea.form-control {
@@ -121,15 +115,11 @@
             min-height: 130px;
         }
 
-        /* ERRORS */
-
         .error {
             color: #B42318;
             font-size: 14px;
             margin-top: 6px;
         }
-
-        /* BUTTONS */
 
         .actions {
             display: flex;
@@ -151,38 +141,35 @@
         }
 
         .submit-button {
-            background: #D97745;
+            background: #7E5867;
             color: #FFFFFF;
         }
 
         .submit-button:hover {
-            background: #B85D32;
+            background: #312537;
             transform: translateY(-2px);
         }
 
         .back-button {
-            background: #064E3B;
-            color: #FFD6A5;
+            background: #F8F1F2;
+            color: #312537;
+            border: 1px solid #CC9AA1;
         }
 
         .back-button:hover {
-            background: #043B2D;
+            background: #CC9AA1;
+            color: #312537;
             transform: translateY(-2px);
         }
 
-        /* FOOTER */
-
         footer {
             text-align: center;
-            color: #E7C98B;
+            color: #312537;
             margin-top: 30px;
             font-size: 12px;
         }
 
-        /* MOBILE */
-
         @media (max-width: 600px) {
-
             body {
                 padding: 20px 12px;
             }
@@ -203,26 +190,36 @@
                 flex-direction: column;
             }
 
+            .button {
+                width: 100%;
+            }
+
+            .property-summary h2 {
+                font-size: 19px;
+            }
         }
 
-    </style>
+        @media (max-width: 380px) {
+            .request-container {
+                padding: 17px;
+            }
 
+            .request-title {
+                font-size: 23px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
     <div class="page">
 
-        <!-- BRAND -->
-
         <div class="brand">
             Campus<span>Crib</span>
         </div>
 
-
         <div class="request-container">
-
-            <!-- TITLE -->
 
             <h1 class="request-title">
                 Request This Property
@@ -231,9 +228,6 @@
             <p class="subtitle">
                 Send a request to the landlord to view or rent this property.
             </p>
-
-
-            <!-- PROPERTY SUMMARY -->
 
             <div class="property-summary">
 
@@ -251,15 +245,9 @@
 
             </div>
 
-
-            <!-- REQUEST FORM -->
-
             <form method="POST">
 
                 {% csrf_token %}
-
-
-                <!-- REQUEST TYPE -->
 
                 <div class="form-group">
 
@@ -270,17 +258,12 @@
                     {{ form.request_type }}
 
                     {% if form.request_type.errors %}
-
                         <div class="error">
                             {{ form.request_type.errors }}
                         </div>
-
                     {% endif %}
 
                 </div>
-
-
-                <!-- MESSAGE -->
 
                 <div class="form-group">
 
@@ -291,17 +274,12 @@
                     {{ form.message }}
 
                     {% if form.message.errors %}
-
                         <div class="error">
                             {{ form.message.errors }}
                         </div>
-
                     {% endif %}
 
                 </div>
-
-
-                <!-- BUTTONS -->
 
                 <div class="actions">
 
@@ -325,15 +303,11 @@
 
         </div>
 
-
         <footer>
-
             © 2026 CampusCrib. All rights reserved.
-
         </footer>
 
     </div>
 
 </body>
-
 </html>

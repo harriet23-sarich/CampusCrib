@@ -51,6 +51,8 @@ class StudentRegistrationSerializer(serializers.ModelSerializer):
 
 class UserSerializer(serializers.ModelSerializer):
 
+    is_superuser = serializers.BooleanField(read_only=True)
+
     class Meta:
         model = User
 
@@ -62,7 +64,9 @@ class UserSerializer(serializers.ModelSerializer):
             'email',
             'phone_number',
             'role',
+            'is_superuser',
         ]
 
-        read_only_fields = ['id', 'role']
+        read_only_fields = ['id', 'role', 'is_superuser']
+
 

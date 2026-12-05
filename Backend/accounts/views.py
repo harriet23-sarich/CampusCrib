@@ -3,6 +3,9 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.http import JsonResponse
+from django.views.decorators.csrf import ensure_csrf_cookie, csrf_protect
+from django.middleware.csrf import get_token
 
 from .forms import StudentRegistrationForm
 from properties.models import Property
@@ -220,6 +223,7 @@ def my_requests(request):
         }
     )
 
+@ensure_csrf_cookie
 def login_view(request):
 
     if request.method == 'POST':
@@ -238,43 +242,46 @@ def login_view(request):
             login(request, user)
 
             if user.is_superuser:
-
-                messages.success(
-                    request,
-                    'Welcome to the CampusCrib Admin Dashboard!'
-                )
-
-                return redirect('admin_dashboard')
+                redirect_url = '/accounts/admin-dashboard/'
 
             elif user.role == 'LANDLORD':
-
-                messages.success(
-                    request,
-                    'Welcome back to your landlord dashboard!'
-                )
-
-                return redirect('landlord_dashboard')
+                redirect_url = '/accounts/landlord-dashboard/'
 
             elif user.role == 'STUDENT':
+                redirect_url = '/accounts/dashboard/'
 
-                messages.success(
-                    request,
-                    'Welcome to CampusCrib!'
-                )
+            else:
+                logout(request)
+                return JsonResponse({
+                    'success': False,
+                    'message': 'Your account has an unrecognised role.'
+                }, status=403)
 
-                return redirect('student_dashboard')
+            # React login request
+            if request.headers.get('Accept') == 'application/json':
+                return JsonResponse({
+                    'success': True,
+                    'redirect_url': redirect_url
+                })
+
+            # Traditional Django login
+            messages.success(request, 'Welcome to CampusCrib!')
+            return redirect(redirect_url)
 
         else:
+
+            if request.headers.get('Accept') == 'application/json':
+                return JsonResponse({
+                    'success': False,
+                    'message': 'Invalid username or password.'
+                }, status=400)
 
             messages.error(
                 request,
                 'Invalid username or password.'
             )
 
-    return render(
-        request,
-        'accounts/login.html'
-    )
+    return render(request, 'accounts/login.html')
 
 
 def logout_view(request):
