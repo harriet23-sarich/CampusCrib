@@ -1,21 +1,13 @@
-{% load static %}
 
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Property | CampusCrib</title>
 
     <style>
-
         * {
             margin: 0;
             padding: 0;
@@ -195,6 +187,55 @@
             margin-top: 7px;
         }
 
+        .image-count {
+            margin-top: 12px;
+            font-weight: 700;
+            color: #312537;
+            font-size: 12px;
+        }
+
+        .image-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .preview-item {
+            position: relative;
+            min-width: 0;
+        }
+
+        .preview-item img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #7E5867;
+            display: block;
+        }
+
+        .remove-image {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 26px;
+            height: 26px;
+            margin: 0;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background: #312537;
+            color: white;
+            font-size: 17px;
+            line-height: 26px;
+            cursor: pointer;
+        }
+
+        .remove-image:hover {
+            background: #7E5867;
+        }
+
         .media-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -206,6 +247,7 @@
             border: 1px solid #7E5867;
             border-radius: 10px;
             padding: 10px;
+            min-width: 0;
         }
 
         .media-card img {
@@ -303,7 +345,6 @@
         }
 
         @media (max-width: 700px) {
-
             body {
                 padding: 20px 12px;
             }
@@ -323,82 +364,53 @@
             .actions {
                 flex-direction: column;
             }
-
         }
 
         @media (max-width: 450px) {
-
             .media-grid {
                 grid-template-columns: 1fr;
             }
 
+            .image-preview {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
-
     </style>
-
 </head>
-
 
 <body>
 
-
 <div class="page">
 
-
     <div class="page-header">
-
         <div class="brand">
             Campus<span>Crib</span>
         </div>
 
-        <h2>
-            Edit Property
-        </h2>
+        <h2>Edit Property</h2>
 
-        <p>
-            Update your property details, photos and videos.
-        </p>
-
+        <p>Update your property details, photos and videos.</p>
     </div>
-
 
     <div class="container">
 
-
         <div class="property-name">
-
             Editing:
-
-            <span>
-                {{ property.title }}
-            </span>
-
+            <span>{{ property.title }}</span>
         </div>
 
-
         {% if messages %}
-
             {% for message in messages %}
-
                 <div class="message">
                     {{ message }}
                 </div>
-
             {% endfor %}
-
         {% endif %}
 
-
-        <form
-            method="POST"
-            enctype="multipart/form-data"
-        >
-
+        <form method="POST" enctype="multipart/form-data">
             {% csrf_token %}
 
-
             <!-- PROPERTY DETAILS -->
-
             <div class="section">
 
                 <div class="section-title">
@@ -413,9 +425,7 @@
 
             </div>
 
-
             <!-- PHOTOS -->
-
             <div class="section">
 
                 <div class="section-title">
@@ -426,13 +436,10 @@
                     Add more photos or remove existing photos.
                 </div>
 
-
                 {% if property.images.all %}
-
                     <div class="media-grid">
 
                         {% for image in property.images.all %}
-
                             <div class="media-card">
 
                                 <img
@@ -445,33 +452,28 @@
                                 </div>
 
                                 <button
-    type="button"
-    class="delete-button"
-    data-url="{% url 'delete_property_image' image.id %}"
-    onclick="deleteMedia(this.dataset.url, 'photo')"
->
-    Delete Photo
-</button>
+                                    type="button"
+                                    class="delete-button"
+                                    data-url="{% url 'delete_property_image' image.id %}"
+                                    onclick="deleteMedia(this.dataset.url, 'photo')"
+                                >
+                                    Delete Photo
+                                </button>
 
                             </div>
-
                         {% endfor %}
 
                     </div>
-
                 {% else %}
-
                     <div class="empty-media">
                         No photos have been uploaded yet.
                     </div>
-
                 {% endif %}
-
 
                 <div class="upload-box">
 
                     <label
-                        for="images"
+                        for="propertyImages"
                         class="upload-label"
                     >
                         Add More Photos
@@ -479,7 +481,7 @@
 
                     <input
                         type="file"
-                        id="images"
+                        id="propertyImages"
                         name="images"
                         class="file-input"
                         accept="image/*"
@@ -487,16 +489,27 @@
                     >
 
                     <div class="upload-note">
-                        You can select multiple photos at once.
+                        You can select photos in multiple batches.
+                        Previously selected photos will be kept.
                     </div>
+
+                    <div
+                        id="imageCount"
+                        class="image-count"
+                    >
+                        No new photos selected yet.
+                    </div>
+
+                    <div
+                        id="imagePreview"
+                        class="image-preview"
+                    ></div>
 
                 </div>
 
             </div>
 
-
             <!-- VIDEOS -->
-
             <div class="section">
 
                 <div class="section-title">
@@ -507,56 +520,46 @@
                     Add more videos or remove existing videos.
                 </div>
 
-
                 {% if property.videos.all %}
-
                     <div class="media-grid">
 
                         {% for video in property.videos.all %}
-
                             <div class="media-card">
 
                                 <video
                                     class="video-preview"
                                     controls
                                 >
-
                                     <source
                                         src="{{ video.video.url }}"
                                         type="video/mp4"
                                     >
 
                                     Your browser does not support video playback.
-
                                 </video>
 
                                 <div class="media-name">
                                     {{ video.video.name }}
                                 </div>
 
-                               <button
-    type="button"
-    class="delete-button"
-    data-url="{% url 'delete_property_video' video.id %}"
-    onclick="deleteMedia(this.dataset.url, 'video')"
->
-    Delete Video
-</button>
+                                <button
+                                    type="button"
+                                    class="delete-button"
+                                    data-url="{% url 'delete_property_video' video.id %}"
+                                    onclick="deleteMedia(this.dataset.url, 'video')"
+                                >
+                                    Delete Video
+                                </button>
 
                             </div>
-
                         {% endfor %}
 
                     </div>
-
                 {% else %}
-
                     <div class="empty-media">
                         No videos have been uploaded yet.
                     </div>
-
                 {% endif %}
-
 
                 <div class="upload-box">
 
@@ -584,9 +587,7 @@
 
             </div>
 
-
             <!-- ACTION BUTTONS -->
-
             <div class="actions">
 
                 <a
@@ -605,23 +606,115 @@
 
             </div>
 
-
         </form>
 
-
     </div>
-
 
     <footer>
         CampusCrib &copy; 2026 — Student Accommodation Made Easier
     </footer>
 
-
 </div>
 
-
 <script>
+    // Collect photos selected in different batches.
+    const imageInput = document.getElementById('propertyImages');
+    const imagePreview = document.getElementById('imagePreview');
+    const imageCount = document.getElementById('imageCount');
 
+    let selectedImages = [];
+
+    imageInput.addEventListener('change', function () {
+
+        const newImages = Array.from(this.files);
+
+        newImages.forEach(image => {
+
+            const alreadySelected = selectedImages.some(
+                existingImage =>
+                    existingImage.name === image.name &&
+                    existingImage.size === image.size &&
+                    existingImage.lastModified === image.lastModified
+            );
+
+            if (!alreadySelected) {
+                selectedImages.push(image);
+            }
+
+        });
+
+        updateImagePreview();
+    });
+
+
+    // Update the file input and display all selected photos.
+    function updateImagePreview() {
+
+        const dataTransfer = new DataTransfer();
+
+        selectedImages.forEach(image => {
+            dataTransfer.items.add(image);
+        });
+
+        imageInput.files = dataTransfer.files;
+
+        imagePreview.innerHTML = '';
+
+        if (selectedImages.length === 0) {
+            imageCount.textContent = 'No new photos selected yet.';
+            return;
+        }
+
+        imageCount.textContent = selectedImages.length === 1
+            ? '1 new photo selected'
+            : selectedImages.length + ' new photos selected';
+
+
+        selectedImages.forEach((image, index) => {
+
+            const reader = new FileReader();
+
+            reader.onload = function (event) {
+
+                const item = document.createElement('div');
+                item.className = 'preview-item';
+
+                const img = document.createElement('img');
+                img.src = event.target.result;
+                img.alt = image.name;
+
+                const removeButton = document.createElement('button');
+
+                removeButton.type = 'button';
+                removeButton.className = 'remove-image';
+                removeButton.textContent = '×';
+                removeButton.setAttribute(
+                    'aria-label',
+                    'Remove ' + image.name
+                );
+
+                removeButton.addEventListener('click', function () {
+
+                    selectedImages.splice(index, 1);
+
+                    updateImagePreview();
+
+                });
+
+                item.appendChild(img);
+                item.appendChild(removeButton);
+
+                imagePreview.appendChild(item);
+            };
+
+            reader.readAsDataURL(image);
+
+        });
+
+    }
+
+
+    // Delete existing photos or videos.
     function deleteMedia(url, mediaType) {
 
         let message;
@@ -647,13 +740,9 @@
         .then(data => {
 
             if (data.success) {
-
                 window.location.reload();
-
             } else {
-
                 alert(data.message);
-
             }
 
         })
@@ -668,6 +757,7 @@
     }
 
 
+    // Get the Django CSRF token.
     function getCookie(name) {
 
         let cookieValue = null;
@@ -678,27 +768,15 @@
 
             for (let i = 0; i < cookies.length; i++) {
 
-                const cookies = document.cookie.split(';');
+                const cookie = cookies[i].trim();
 
-                for (let i = 0; i < cookies.length; i++) {
+                if (cookie.substring(0, name.length + 1) === name + '=') {
 
-                    const cookie = cookies[i].trim();
+                    cookieValue = decodeURIComponent(
+                        cookie.substring(name.length + 1)
+                    );
 
-                    if (
-                        cookie.substring(
-                            0,
-                            name.length + 1
-                        ) === name + '='
-                    ) {
-
-                        cookieValue = decodeURIComponent(
-                            cookie.substring(name.length + 1)
-                        );
-
-                        break;
-
-                    }
-
+                    break;
                 }
 
             }
@@ -706,12 +784,9 @@
         }
 
         return cookieValue;
-
     }
 
 </script>
 
-
 </body>
-
 </html>

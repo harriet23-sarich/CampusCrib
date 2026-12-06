@@ -10,7 +10,6 @@
 
     <style>
 
-        /* GENERAL STYLING */
         * {
             margin: 0;
             padding: 0;
@@ -28,7 +27,6 @@
             color: #263B35;
         }
 
-        /* LOGIN CARD */
         .login-container {
             background: #CC9AA1;
             width: 100%;
@@ -39,7 +37,6 @@
             border: 2px solid #312537;
         }
 
-        /* CAMPUSCRIB BRAND */
         .brand {
             text-align: center;
             margin-bottom: 12px;
@@ -64,7 +61,6 @@
             margin-bottom: 32px;
         }
 
-        /* FORM */
         .form-group {
             margin-bottom: 20px;
         }
@@ -77,7 +73,6 @@
             color: #3D4817;
         }
 
-        /* INPUT FIELDS */
         input {
             width: 100%;
             padding: 14px 15px;
@@ -99,12 +94,52 @@
             box-shadow: 0 0 0 3px rgba(6, 78, 59, 0.12);
         }
 
+        /* PASSWORD FIELD */
+
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .password-wrapper input {
+            padding-right: 75px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: #7E5867;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            padding: 6px;
+            width: auto;
+            margin: 0;
+        }
+
+        .password-toggle:hover {
+            color: #312537;
+            background: transparent;
+            box-shadow: none;
+            transform: translateY(-50%);
+        }
+
+        .password-toggle:focus-visible {
+            outline: 2px solid #064E3B;
+            border-radius: 4px;
+        }
+
         /* LOGIN BUTTON */
-        button {
+
+        .login-button {
             width: 100%;
             padding: 15px;
             margin-top: 12px;
-            background:#7E5867;
+            background: #7E5867;
             color: #FFFFFF;
             border: none;
             border-radius: 9px;
@@ -114,13 +149,12 @@
             transition: 0.3s;
         }
 
-        button:hover {
+        .login-button:hover {
             background: #3D4817;
             transform: translateY(-2px);
             box-shadow: 0 7px 18px rgba(6, 78, 59, 0.18);
         }
 
-        /* NOTIFICATION MESSAGES */
         .message {
             background: #F8F1E7;
             color: #312537;
@@ -131,7 +165,6 @@
             text-align: center;
         }
 
-        /* FOOTER */
         .footer {
             text-align: center;
             margin-top: 30px;
@@ -140,6 +173,7 @@
         }
 
         /* RESPONSIVE DESIGN */
+
         @media (max-width: 480px) {
 
             .login-container {
@@ -151,6 +185,23 @@
             }
 
         }
+        .register-link {
+    text-align: center;
+    margin-top: 22px;
+    color: #312537;
+    font-size: 13px;
+}
+
+.register-link a {
+    color: #7E5867;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    color: #3D4817;
+    text-decoration: underline;
+}
 
     </style>
 
@@ -160,7 +211,6 @@
 
     <div class="login-container">
 
-        <!-- BRAND NAME -->
         <div class="brand">
             <h1>Campus<span>Crib</span></h1>
         </div>
@@ -170,14 +220,12 @@
             Your next home starts here.
         </p>
 
-        <!-- NOTIFICATION MESSAGES -->
         {% if messages %}
             {% for message in messages %}
                 <p class="message">{{ message }}</p>
             {% endfor %}
         {% endif %}
 
-        <!-- LOGIN FORM -->
         <form method="POST">
 
             {% csrf_token %}
@@ -200,30 +248,78 @@
 
                 <label for="password">Password</label>
 
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="Enter your password"
-                    required
-                >
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        id="togglePassword"
+                        aria-label="Show password"
+                        aria-pressed="false"
+                    >
+                        Show
+                    </button>
+
+                </div>
 
             </div>
 
-            <button type="submit">
+            <button type="submit" class="login-button">
                 Login to CampusCrib
             </button>
 
+            <div class="register-link">
+    New to CampusCrib?
+    <a href="{% url 'register' %}">Create a student account</a>
+</div>
+
         </form>
 
-        <!-- FOOTER -->
         <div class="footer">
             © 2026 CampusCrib. All rights reserved.
         </div>
 
     </div>
 
+    <script>
+
+        const passwordInput = document.getElementById('password');
+        const togglePassword = document.getElementById('togglePassword');
+
+        togglePassword.addEventListener('click', function () {
+
+            const isPasswordHidden = passwordInput.type === 'password';
+
+            if (isPasswordHidden) {
+
+                passwordInput.type = 'text';
+                togglePassword.textContent = 'Hide';
+                togglePassword.setAttribute('aria-label', 'Hide password');
+                togglePassword.setAttribute('aria-pressed', 'true');
+
+            } else {
+
+                passwordInput.type = 'password';
+                togglePassword.textContent = 'Show';
+                togglePassword.setAttribute('aria-label', 'Show password');
+                togglePassword.setAttribute('aria-pressed', 'false');
+
+            }
+
+        });
+
+    </script>
+
 </body>
 
 </html>
+
 

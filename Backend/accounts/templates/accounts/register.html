@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,177 +9,213 @@
 
     <title>Student Registration | CampusCrib</title>
 
-    
-<style>
+    <style>
 
-    * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-    }
-
-    body {
-        min-height: 100vh;
-        font-family: Arial, sans-serif;
-        background: #7E5867;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 30px;
-    }
-
-    .register-container {
-        width: 100%;
-        max-width: 650px;
-        background: #CC9AA1;
-        border-radius: 20px;
-        padding: 40px;
-        box-shadow: 0 15px 40px rgba(49, 37, 55, 0.30);
-    }
-
-    .logo {
-        text-align: center;
-        color: #3D4817;
-        font-size: 32px;
-        font-weight: 800;
-        margin-bottom: 8px;
-    }
-
-    .subtitle {
-        text-align: center;
-        color: #7E5867;
-        margin-bottom: 30px;
-        font-size: 15px;
-    }
-
-    .form-row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 18px;
-    }
-
-    .form-group {
-        margin-bottom: 20px;
-    }
-
-    label {
-        display: block;
-        margin-bottom: 7px;
-        color: #3D4817;
-        font-weight: 700;
-    }
-
-    input {
-        width: 100%;
-        padding: 13px 15px;
-        border: 2px solid #B8AAAE;
-        border-radius: 9px;
-        background: #F7F4F3;
-        color: #7E5867;
-        font-size: 15px;
-        outline: none;
-        transition: 0.3s;
-    }
-
-    input:focus {
-        border-color: #CC9AA1;
-        box-shadow: 0 0 0 3px rgba(204, 154, 161, 0.18);
-    }
-
-    input::placeholder {
-        color: #8A7A82;
-    }
-
-    .error {
-        color: #8E3F4B;
-        font-size: 13px;
-        margin-top: 5px;
-    }
-
-    .form-error {
-        background: #F7F4F3;
-        color: #8E3F4B;
-        padding: 12px;
-        border-left: 4px solid #CC9AA1;
-        border-radius: 8px;
-        margin-bottom: 20px;
-        font-size: 14px;
-    }
-
-    .register-button {
-        width: 100%;
-        padding: 14px;
-        border: none;
-        border-radius: 9px;
-        background: #3D4817;
-        color: #FFFFFF;
-        font-size: 16px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: 0.3s;
-        margin-top: 5px;
-    }
-
-    .register-button:hover {
-        background: #8E3F4B;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 15px rgba(49, 37, 55, 0.18);
-    }
-
-    .login-link {
-        text-align: center;
-        margin-top: 22px;
-        color: #7E5867;
-        font-size: 14px;
-    }
-
-    .login-link a {
-        color: #CBC1BF;
-        font-weight: 700;
-        text-decoration: none;
-    }
-
-    .login-link a:hover {
-        color: #7E5867;
-        text-decoration: underline;
-    }
-
-    .student-note {
-        background: #E2D9D7;
-        color: #312537;
-        padding: 12px 15px;
-        border-radius: 9px;
-        margin-bottom: 25px;
-        text-align: center;
-        font-size: 14px;
-        font-weight: 600;
-        border: 1px solid #B8AAAE;
-    }
-
-    @media (max-width: 600px) {
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
         body {
-            padding: 15px;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #7E5867;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
         }
 
         .register-container {
-            padding: 25px;
-        }
-
-        .form-row {
-            grid-template-columns: 1fr;
-            gap: 0;
+            width: 100%;
+            max-width: 650px;
+            background: #CC9AA1;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(49, 37, 55, 0.30);
         }
 
         .logo {
-            font-size: 27px;
+            text-align: center;
+            color: #3D4817;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
         }
 
-    }
+        .subtitle {
+            text-align: center;
+            color: #7E5867;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
 
-</style>
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #3D4817;
+            font-weight: 700;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 2px solid #B8AAAE;
+            border-radius: 9px;
+            background: #F7F4F3;
+            color: #7E5867;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #CC9AA1;
+            box-shadow: 0 0 0 3px rgba(204, 154, 161, 0.18);
+        }
+
+        input::placeholder {
+            color: #8A7A82;
+        }
+
+        /* PASSWORD SHOW/HIDE */
+
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .password-wrapper input {
+            padding-right: 80px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: auto;
+            padding: 6px;
+            margin: 0;
+            border: none;
+            background: transparent;
+            color: #7E5867;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .password-toggle:hover {
+            background: transparent;
+            color: #312537;
+        }
+
+        .password-toggle:focus-visible {
+            outline: 2px solid #3D4817;
+            border-radius: 5px;
+        }
+
+        .error {
+            color: #8E3F4B;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .form-error {
+            background: #F7F4F3;
+            color: #8E3F4B;
+            padding: 12px;
+            border-left: 4px solid #CC9AA1;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .register-button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #3D4817;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+
+        .register-button:hover {
+            background: #8E3F4B;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(49, 37, 55, 0.18);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            color: #7E5867;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #CBC1BF;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            color: #7E5867;
+            text-decoration: underline;
+        }
+
+        .student-note {
+            background: #E2D9D7;
+            color: #312537;
+            padding: 12px 15px;
+            border-radius: 9px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid #B8AAAE;
+        }
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .register-container {
+                padding: 25px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .logo {
+                font-size: 27px;
+            }
+
+        }
+
+    </style>
+
 </head>
-
 
 <body>
 
@@ -192,11 +229,9 @@
             Create your student account
         </p>
 
-
         <div class="student-note">
             Student registration is open to university students.
         </div>
-
 
         {% if form.non_field_errors %}
 
@@ -210,11 +245,9 @@
 
         {% endif %}
 
-
         <form method="POST">
 
             {% csrf_token %}
-
 
             <div class="form-row">
 
@@ -227,13 +260,10 @@
                     {{ form.first_name }}
 
                     {% for error in form.first_name.errors %}
-                        <div class="error">
-                            {{ error }}
-                        </div>
+                        <div class="error">{{ error }}</div>
                     {% endfor %}
 
                 </div>
-
 
                 <div class="form-group">
 
@@ -244,15 +274,12 @@
                     {{ form.last_name }}
 
                     {% for error in form.last_name.errors %}
-                        <div class="error">
-                            {{ error }}
-                        </div>
+                        <div class="error">{{ error }}</div>
                     {% endfor %}
 
                 </div>
 
             </div>
-
 
             <div class="form-group">
 
@@ -263,13 +290,10 @@
                 {{ form.username }}
 
                 {% for error in form.username.errors %}
-                    <div class="error">
-                        {{ error }}
-                    </div>
+                    <div class="error">{{ error }}</div>
                 {% endfor %}
 
             </div>
-
 
             <div class="form-group">
 
@@ -280,13 +304,10 @@
                 {{ form.email }}
 
                 {% for error in form.email.errors %}
-                    <div class="error">
-                        {{ error }}
-                    </div>
+                    <div class="error">{{ error }}</div>
                 {% endfor %}
 
             </div>
-
 
             <div class="form-group">
 
@@ -297,13 +318,12 @@
                 {{ form.phone_number }}
 
                 {% for error in form.phone_number.errors %}
-                    <div class="error">
-                        {{ error }}
-                    </div>
+                    <div class="error">{{ error }}</div>
                 {% endfor %}
 
             </div>
 
+            <!-- PASSWORD -->
 
             <div class="form-group">
 
@@ -311,16 +331,29 @@
                     Password
                 </label>
 
-                {{ form.password }}
+                <div class="password-wrapper">
+
+                    {{ form.password }}
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        data-target="{{ form.password.id_for_label }}"
+                        aria-label="Show password"
+                        aria-pressed="false"
+                    >
+                        Show
+                    </button>
+
+                </div>
 
                 {% for error in form.password.errors %}
-                    <div class="error">
-                        {{ error }}
-                    </div>
+                    <div class="error">{{ error }}</div>
                 {% endfor %}
 
             </div>
 
+            <!-- CONFIRM PASSWORD -->
 
             <div class="form-group">
 
@@ -328,16 +361,27 @@
                     Confirm Password
                 </label>
 
-                {{ form.confirm_password }}
+                <div class="password-wrapper">
+
+                    {{ form.confirm_password }}
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        data-target="{{ form.confirm_password.id_for_label }}"
+                        aria-label="Show confirm password"
+                        aria-pressed="false"
+                    >
+                        Show
+                    </button>
+
+                </div>
 
                 {% for error in form.confirm_password.errors %}
-                    <div class="error">
-                        {{ error }}
-                    </div>
+                    <div class="error">{{ error }}</div>
                 {% endfor %}
 
             </div>
-
 
             <button
                 type="submit"
@@ -347,7 +391,6 @@
             </button>
 
         </form>
-
 
         <div class="login-link">
 
@@ -360,6 +403,41 @@
         </div>
 
     </div>
+
+    <script>
+
+        const passwordToggles = document.querySelectorAll('.password-toggle');
+
+        passwordToggles.forEach(function(toggle) {
+
+            toggle.addEventListener('click', function() {
+
+                const targetId = this.getAttribute('data-target');
+                const passwordInput = document.getElementById(targetId);
+
+                const isHidden = passwordInput.type === 'password';
+
+                if (isHidden) {
+
+                    passwordInput.type = 'text';
+                    this.textContent = 'Hide';
+                    this.setAttribute('aria-label', 'Hide password');
+                    this.setAttribute('aria-pressed', 'true');
+
+                } else {
+
+                    passwordInput.type = 'password';
+                    this.textContent = 'Show';
+                    this.setAttribute('aria-label', 'Show password');
+                    this.setAttribute('aria-pressed', 'false');
+
+                }
+
+            });
+
+        });
+
+    </script>
 
 </body>
 
