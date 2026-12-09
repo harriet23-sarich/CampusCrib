@@ -5,3 +5,5 @@ admin.site.register(Property)
 admin.site.register(PropertyImage)
 admin.site.register(PropertyVideo)
 admin.site.register(PropertyRating)
+
+

@@ -1,6 +1,6 @@
-from django.db import models
-from django.core.validators import MinValueValidator, MaxValueValidator
 from accounts.models import User
+from django.core.validators import MaxValueValidator, MinValueValidator
+from django.db import models
 
 
 class Property(models.Model):
@@ -113,7 +113,7 @@ class PropertyRating(models.Model):
     )
 
     class Meta:
-        constraints = [
+        constraints = [  # noqa: RUF012
             models.UniqueConstraint(
                 fields=['student', 'property'],
                 name='unique_student_property_rating'
@@ -126,3 +126,5 @@ class PropertyRating(models.Model):
             f'{self.property.title} - '
             f'{self.rating}/5'
         )
+
+

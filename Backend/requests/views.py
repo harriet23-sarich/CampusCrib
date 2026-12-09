@@ -1,10 +1,11 @@
-from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import get_object_or_404, redirect, render
 from properties.models import Property
+
 from .forms import PropertyRequestForm
 from .models import PropertyRequest
+from accounts.models import Notification
 
 
 @login_required
@@ -34,6 +35,11 @@ def create_request(request, property_id):
             property_request.property = property
 
             property_request.save()
+
+            Notification.objects.create(
+                recipient=property.landlord,
+                message=f"A new rental request has been submitted for {property.title}."
+            )
 
             messages.success(
                 request,

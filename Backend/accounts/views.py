@@ -1,15 +1,18 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import get_user_model
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.db.models import Q
 from django.http import JsonResponse
 from django.views.decorators.csrf import ensure_csrf_cookie, csrf_protect
+from django.views.decorators.http import require_POST
 from django.middleware.csrf import get_token
 
-from .forms import StudentRegistrationForm
+from .forms import StudentRegistrationForm, LandlordProfileForm
 from properties.models import Property
 from requests.models import PropertyRequest
+from .models import Notification
 
 
 def register_view(request):
@@ -158,6 +161,140 @@ def landlord_dashboard(request):
     )
 
 @login_required
+def landlord_profile(request):
+
+    if request.user.role != 'LANDLORD':
+        messages.error(request, "You are not authorized to access this page.")
+        return redirect('login')
+
+    if request.method == 'POST':
+        form = LandlordProfileForm(
+            request.POST,
+            request.FILES,
+            instance=request.user
+        )
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Your profile has been updated successfully.")
+            return redirect('landlord_profile')
+
+    else:
+        form = LandlordProfileForm(instance=request.user)
+
+    return render(
+        request,
+        'accounts/landlord_profile.html',
+        {'form': form}
+    )
+
+@login_required
+def my_properties(request):
+
+    if request.user.role != 'LANDLORD':
+        messages.error(
+            request,
+            'Only landlords can access their properties.'
+        )
+        return redirect('login')
+
+    properties = Property.objects.filter(
+        landlord=request.user
+    ).prefetch_related(
+        'images'
+    ).order_by(
+        '-created_at'
+    )
+
+    # Search by property title or location
+    search_query = request.GET.get('q', '').strip()
+
+    if search_query:
+        properties = properties.filter(
+            Q(title__icontains=search_query) |
+            Q(location__icontains=search_query)
+        )
+
+    # Filter by availability
+    availability = request.GET.get('availability', 'all')
+
+    if availability == 'available':
+        properties = properties.filter(
+            is_available=True
+        )
+
+    elif availability == 'unavailable':
+        properties = properties.filter(
+            is_available=False
+        )
+
+    context = {
+        'properties': properties,
+        'search_query': search_query,
+        'availability': availability,
+        'total_properties': properties.count(),
+    }
+
+    return render(
+        request,
+        'accounts/my_properties.html',
+        context
+    )
+
+@login_required
+def rental_requests(request):
+    if request.user.role != 'LANDLORD':
+        messages.error(request, 'Only landlords can access rental requests.')
+        return redirect('login')
+
+    requests = PropertyRequest.objects.filter(
+        property__landlord=request.user
+    ).select_related(
+        'student', 'property'
+    ).order_by('-created_at')
+
+    search_query = request.GET.get('q', '').strip()
+
+    if search_query:
+        requests = requests.filter(
+            Q(student__username__icontains=search_query) |
+            Q(property__title__icontains=search_query) |
+            Q(property__location__icontains=search_query)
+        )
+
+    status = request.GET.get('status', 'all')
+
+    if status in ['PENDING', 'ACCEPTED', 'REJECTED', 'CANCELLED']:
+        requests = requests.filter(status=status)
+
+    request_type = request.GET.get('type', 'all')
+
+    if request_type in ['VIEWING', 'RENTAL']:
+        requests = requests.filter(request_type=request_type)
+
+    context = {
+        'requests': requests,
+        'search_query': search_query,
+        'selected_status': status,
+        'selected_type': request_type,
+        'total_requests': PropertyRequest.objects.filter(
+            property__landlord=request.user
+        ).count(),
+        'pending_requests': PropertyRequest.objects.filter(
+            property__landlord=request.user,
+            status='PENDING'
+        ).count(),
+        'accepted_requests': PropertyRequest.objects.filter(
+            property__landlord=request.user,
+            status='ACCEPTED'
+        ).count(),
+    }
+
+    return render(request, 'accounts/rental_requests.html', context)
+
+
+
+@login_required
 def admin_dashboard(request):
 
     if not request.user.is_superuser:
@@ -222,6 +359,46 @@ def my_requests(request):
             'requests': student_requests
         }
     )
+@login_required
+def landlord_notifications(request):
+
+    if request.user.role != 'LANDLORD':
+        messages.error(
+            request,
+            'You are not authorized to access this page.'
+        )
+        return redirect('login')
+
+    notifications = Notification.objects.filter(
+        recipient=request.user
+    ).order_by('-created_at')
+
+    return render(
+        request,
+        'accounts/landlord_notifications.html',
+        {
+            'notifications': notifications
+        }
+    )
+
+@login_required
+@require_POST
+def mark_notification_read(request, notification_id):
+
+    if request.user.role != 'LANDLORD':
+        messages.error(request, 'You are not authorized to perform this action.')
+        return redirect('login')
+
+    notification = get_object_or_404(
+        Notification,
+        id=notification_id,
+        recipient=request.user
+    )
+
+    notification.is_read = True
+    notification.save(update_fields=['is_read'])
+
+    return redirect('landlord_notifications')
 
 @ensure_csrf_cookie
 def login_view(request):

@@ -981,13 +981,23 @@
                 ➕ Add Property
             </a>
 
-
             <a
-                href="{% url 'browse_properties' %}"
+                href="{% url 'my_properties' %}"
             >
-                🔍 Browse Properties
+                🏠 My Properties
             </a>
 
+            <a
+                href="{% url 'rental_requests' %}"
+            >
+                📝 Rental Requests
+            </a>
+
+            <a 
+                href="{% url 'landlord_profile' %}" >
+                👤 My Profile
+
+            </a>
 
         </nav>
 

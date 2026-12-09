@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | CampusCrib</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #CBC1BF;
+            color: #312537;
+            min-height: 100vh;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 240px;
+            background: #312537;
+            color: white;
+            padding: 25px 15px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo h1 {
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #CC9AA1;
+        }
+
+        .logo p {
+            color: #CBC1BF;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #CBC1BF;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .nav a:hover {
+            background: #7E5867;
+            color: white;
+        }
+
+        .nav a.active {
+            background: #CC9AA1;
+            color: #312537;
+        }
+
+        .logout {
+            margin-top: auto;
+        }
+
+        .logout a {
+            display: block;
+            text-decoration: none;
+            text-align: center;
+            background: #7E5867;
+            color: white;
+            padding: 11px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .main-content {
+            margin-left: 240px;
+            width: calc(100% - 240px);
+            padding: 28px 32px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .topbar h2 {
+            font-size: 24px;
+        }
+
+        .topbar p {
+            color: #7E5867;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 8px 13px;
+            border-radius: 30px;
+        }
+
+        .avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #CC9AA1;
+            color: #312537;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            overflow: hidden;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile span {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .page-heading {
+            background: linear-gradient(135deg, #312537, #7E5867);
+            color: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 23px;
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            font-size: 12px;
+            color: #E8DDE0;
+        }
+
+        .profile-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 4px 12px rgba(49, 37, 55, 0.07);
+        }
+
+        .profile-header {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #E8E1E0;
+            margin-bottom: 25px;
+        }
+
+        .profile-picture {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            margin: 0 auto 13px;
+            background: #F0E7E9;
+            border: 4px solid #CC9AA1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #7E5867;
+            font-size: 35px;
+            font-weight: 800;
+        }
+
+        .profile-picture img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-header h2 {
+            font-size: 19px;
+            margin-bottom: 5px;
+        }
+
+        .profile-header p {
+            color: #7E5867;
+            font-size: 12px;
+        }
+
+        .form-title {
+            font-size: 17px;
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .form-group {
+            min-width: 0;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #312537;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #D8CDCB;
+            border-radius: 7px;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+            color: #312537;
+            background: white;
+        }
+
+        .form-group input:focus {
+            border-color: #7E5867;
+            box-shadow: 0 0 0 2px rgba(126, 88, 103, 0.1);
+        }
+
+        .form-group input[type="file"] {
+            background: #F8F4F4;
+        }
+
+        .help-text {
+            display: block;
+            color: #7E5867;
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        .error-list {
+            color: #A12D42;
+            font-size: 11px;
+            margin-top: 6px;
+            list-style-position: inside;
+        }
+
+        .messages {
+            margin-bottom: 18px;
+        }
+
+        .message {
+            background: #E5E9D7;
+            color: #3D4817;
+            padding: 12px;
+            border-radius: 7px;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .form-errors {
+            background: #F8E5E8;
+            color: #8A293D;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            font-size: 12px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #E8E1E0;
+        }
+
+        .save-button {
+            border: none;
+            background: #3D4817;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .save-button:hover {
+            background: #536322;
+        }
+
+        .cancel-button {
+            text-decoration: none;
+            background: #F0E7E9;
+            color: #7E5867;
+            padding: 12px 22px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .cancel-button:hover {
+            background: #E8DDE0;
+        }
+
+        @media (max-width: 700px) {
+            .dashboard {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 18px;
+            }
+
+            .logo {
+                margin-bottom: 18px;
+            }
+
+            .nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav a {
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+
+            .logout {
+                margin-top: 15px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px 14px;
+            }
+
+            .topbar h2 {
+                font-size: 20px;
+            }
+
+            .profile span {
+                display: none;
+            }
+
+            .page-heading {
+                padding: 20px;
+            }
+
+            .page-heading h1 {
+                font-size: 20px;
+            }
+
+            .profile-container {
+                padding: 20px 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: auto;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .save-button,
+            .cancel-button {
+                text-align: center;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>Campus<span>Crib</span></h1>
+            <p>Landlord Portal</p>
+        </div>
+
+        <nav class="nav">
+            <a href="{% url 'landlord_dashboard' %}">🏠 Dashboard</a>
+            <a href="{% url 'add_property' %}">➕ Add Property</a>
+            <a href="{% url 'my_properties' %}">🏢 My Properties</a>
+            <a href="{% url 'rental_requests' %}">📩 Rental Requests</a>
+            <a href="{% url 'landlord_profile' %}" class="active">👤 My Profile</a>
+        </nav>
+
+        <div class="logout">
+            <a href="{% url 'logout' %}">🚪 Logout</a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h2>My Profile</h2>
+                <p>Manage your personal information and profile picture.</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">
+                    {% if request.user.profile_picture %}
+                        <img src="{{ request.user.profile_picture.url }}" alt="Profile picture">
+                    {% else %}
+                        {{ request.user.username|first|upper }}
+                    {% endif %}
+                </div>
+                <span>{{ request.user.username }}</span>
+            </div>
+        </div>
+
+        <section class="page-heading">
+            <h1>Landlord Profile 👤</h1>
+            <p>Keep your account information up to date.</p>
+        </section>
+
+        <section class="profile-container">
+
+            <div class="profile-header">
+
+                <div class="profile-picture">
+                    {% if request.user.profile_picture %}
+                        <img src="{{ request.user.profile_picture.url }}" alt="Profile picture">
+                    {% else %}
+                        {{ request.user.username|first|upper }}
+                    {% endif %}
+                </div>
+
+                <h2>{{ request.user.get_full_name|default:request.user.username }}</h2>
+                <p>CampusCrib Landlord</p>
+
+            </div>
+
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="message">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <h3 class="form-title">Personal Information</h3>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label for="{{ form.profile_picture.id_for_label }}">Profile Picture</label>
+                        {{ form.profile_picture }}
+
+                        {% if form.profile_picture.errors %}
+                            <div class="error-list">{{ form.profile_picture.errors }}</div>
+                        {% endif %}
+
+                        <span class="help-text">Choose a clear profile picture for your landlord account.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.first_name.id_for_label }}">First Name</label>
+                        {{ form.first_name }}
+
+                        {% if form.first_name.errors %}
+                            <div class="error-list">{{ form.first_name.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.last_name.id_for_label }}">Last Name</label>
+                        {{ form.last_name }}
+
+                        {% if form.last_name.errors %}
+                            <div class="error-list">{{ form.last_name.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.username.id_for_label }}">Username</label>
+                        {{ form.username }}
+
+                        {% if form.username.errors %}
+                            <div class="error-list">{{ form.username.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.email.id_for_label }}">Email Address</label>
+                        {{ form.email }}
+
+                        {% if form.email.errors %}
+                            <div class="error-list">{{ form.email.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="{{ form.phone_number.id_for_label }}">Phone Number</label>
+                        {{ form.phone_number }}
+
+                        {% if form.phone_number.errors %}
+                            <div class="error-list">{{ form.phone_number.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <a href="{% url 'landlord_dashboard' %}" class="cancel-button">Cancel</a>
+                    <button type="submit" class="save-button">Save Changes</button>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

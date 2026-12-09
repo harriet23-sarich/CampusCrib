@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental Requests | CampusCrib</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #CBC1BF;
+            color: #312537;
+        }
+
+        /* MAIN LAYOUT */
+
+        .layout {
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 240px;
+            background: #312537;
+            color: white;
+            padding: 25px 15px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo h1 {
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #CC9AA1;
+        }
+
+        .logo p {
+            color: #CBC1BF;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .nav a {
+            display: block;
+            text-decoration: none;
+            color: #CBC1BF;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .nav a:hover {
+            background: #7E5867;
+            color: white;
+        }
+
+        .nav a.active {
+            background: #CC9AA1;
+            color: #312537;
+        }
+
+        .logout {
+            margin-top: auto;
+        }
+
+        .logout a {
+            display: block;
+            text-decoration: none;
+            text-align: center;
+            background: #7E5867;
+            color: white;
+            padding: 11px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: 240px;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .topbar h2 {
+            font-size: 26px;
+        }
+
+        .user-info {
+            background: white;
+            padding: 14px 22px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        /* PAGE HEADING */
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 29px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #655B62;
+            line-height: 1.5;
+        }
+
+        /* SUMMARY CARDS */
+
+        .request-summary {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(49, 37, 55, 0.06);
+        }
+
+        .summary-card p {
+            color: #7E5867;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .summary-card h2 {
+            font-size: 27px;
+        }
+
+        /* SEARCH AND FILTERS */
+
+        .filters {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+            min-width: 150px;
+            flex: 1;
+            background: white;
+        }
+
+        .filters input:focus,
+        .filters select:focus {
+            border-color: #7E5867;
+        }
+
+        .filter-btn {
+            background: #312537;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .filter-btn:hover {
+            background: #7E5867;
+        }
+
+        .clear-btn {
+            color: #7E5867;
+            text-decoration: none;
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        .clear-btn:hover {
+            text-decoration: underline;
+        }
+
+        /* RESULTS HEADING */
+
+        .results-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            gap: 10px;
+        }
+
+        .results-heading h3 {
+            font-size: 20px;
+        }
+
+        .request-count {
+            color: #7E5867;
+            font-size: 14px;
+        }
+
+        /* REQUEST CARDS */
+
+        .requests-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .request-card {
+            background: white;
+            border-radius: 13px;
+            padding: 22px;
+            box-shadow: 0 3px 10px rgba(49, 37, 55, 0.06);
+            min-width: 0;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .student-name {
+            font-size: 18px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .request-date {
+            color: #888;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        /* REQUEST STATUS */
+
+        .status {
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .pending {
+            background: #FFF0CE;
+            color: #956600;
+        }
+
+        .accepted {
+            background: #DDF2E3;
+            color: #246A39;
+        }
+
+        .rejected,
+        .cancelled {
+            background: #F8DFDF;
+            color: #A33D3D;
+        }
+
+        /* PROPERTY INFORMATION */
+
+        .property-info {
+            background: #F8F5F5;
+            padding: 15px;
+            border-radius: 9px;
+            margin-bottom: 17px;
+        }
+
+        .property-info h4 {
+            margin-bottom: 8px;
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .property-info p {
+            color: #756A71;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* REQUEST DETAILS */
+
+        .request-details {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .detail-item p:first-child {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .detail-item p:last-child {
+            font-size: 14px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        /* MANAGE BUTTON */
+
+        .manage-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: #3D4817;
+            color: white;
+            padding: 12px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .manage-btn:hover {
+            background: #526020;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            background: white;
+            text-align: center;
+            padding: 55px 20px;
+            border-radius: 12px;
+            grid-column: 1 / -1;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #777;
+            line-height: 1.5;
+        }
+
+        /* TABLETS */
+
+        @media (max-width: 1100px) {
+            .requests-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .request-summary {
+                gap: 12px;
+            }
+
+            .main-content {
+                padding: 25px 20px;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+            .layout {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                min-height: auto;
+                padding: 20px 15px;
+                top: auto;
+                bottom: auto;
+                left: auto;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .logo h1 {
+                font-size: 25px;
+            }
+
+            .nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 7px;
+            }
+
+            .nav a {
+                padding: 10px;
+            }
+
+            .logout {
+                margin-top: 15px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px 15px;
+            }
+
+            .topbar {
+                margin-bottom: 25px;
+            }
+
+            .topbar h2 {
+                font-size: 20px;
+            }
+
+            .page-heading h1 {
+                font-size: 24px;
+            }
+
+            .request-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            .filters input,
+            .filters select,
+            .filter-btn {
+                width: 100%;
+            }
+
+            .card-top {
+                flex-wrap: wrap;
+            }
+
+            .results-heading h3 {
+                font-size: 17px;
+            }
+        }
+
+        /* SMALL PHONES */
+
+        @media (max-width: 380px) {
+            .main-content {
+                padding: 15px 10px;
+            }
+
+            .request-card {
+                padding: 16px;
+            }
+
+            .topbar h2 {
+                font-size: 17px;
+            }
+
+            .user-info {
+                font-size: 12px;
+                padding: 8px 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>
+                Campus<span>Crib</span>
+            </h1>
+
+            <p>Landlord Portal</p>
+        </div>
+
+        <nav class="nav">
+
+            <a href="{% url 'landlord_dashboard' %}">
+                🏠 Dashboard
+            </a>
+
+            <a href="{% url 'add_property' %}">
+                ➕ Add Property
+            </a>
+
+            <a href="{% url 'my_properties' %}">
+                🏠 My Properties
+            </a>
+
+            <a href="{% url 'rental_requests' %}" class="active">
+                📝 Rental Requests
+            </a>
+
+            <a 
+                href="{% url 'landlord_profile' %}" >
+                👤 My Profile   
+
+            </a>
+
+        </nav>
+
+        <div class="logout">
+            <a href="{% url 'logout' %}">
+                🚪 Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <h2>Rental Requests</h2>
+
+            <div class="user-info">
+                {{ request.user.username }}
+            </div>
+
+        </header>
+
+        <section class="page-heading">
+
+            <h1>Manage Rental Requests</h1>
+
+            <p>
+                View and manage students interested in your properties.
+            </p>
+
+        </section>
+
+        <section class="request-summary">
+
+            <div class="summary-card">
+                <p>Total Requests</p>
+                <h2>{{ total_requests }}</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Pending Requests</p>
+                <h2>{{ pending_requests }}</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Accepted Requests</p>
+                <h2>{{ accepted_requests }}</h2>
+            </div>
+
+        </section>
+
+        <form method="GET" class="filters">
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Search student or property..."
+                value="{{ search_query }}"
+            >
+
+            <select name="status">
+
+                <option value="all" {% if selected_status == 'all' %}selected{% endif %}>
+                    All Statuses
+                </option>
+
+                <option value="PENDING" {% if selected_status == 'PENDING' %}selected{% endif %}>
+                    Pending
+                </option>
+
+                <option value="ACCEPTED" {% if selected_status == 'ACCEPTED' %}selected{% endif %}>
+                    Accepted
+                </option>
+
+                <option value="REJECTED" {% if selected_status == 'REJECTED' %}selected{% endif %}>
+                    Rejected
+                </option>
+
+                <option value="CANCELLED" {% if selected_status == 'CANCELLED' %}selected{% endif %}>
+                    Cancelled
+                </option>
+
+            </select>
+
+            <select name="type">
+
+                <option value="all" {% if selected_type == 'all' %}selected{% endif %}>
+                    All Request Types
+                </option>
+
+                <option value="VIEWING" {% if selected_type == 'VIEWING' %}selected{% endif %}>
+                    Viewing
+                </option>
+
+                <option value="RENTAL" {% if selected_type == 'RENTAL' %}selected{% endif %}>
+                    Rental
+                </option>
+
+            </select>
+
+            <button type="submit" class="filter-btn">
+                Filter
+            </button>
+
+            <a href="{% url 'rental_requests' %}" class="clear-btn">
+                Clear
+            </a>
+
+        </form>
+
+        <div class="results-heading">
+
+            <h3>Student Requests</h3>
+
+            <span class="request-count">
+                {{ requests|length }} request(s)
+            </span>
+
+        </div>
+
+        <section class="requests-grid">
+
+            {% for property_request in requests %}
+
+                <article class="request-card">
+
+                    <div class="card-top">
+
+                        <div>
+
+                            <div class="student-name">
+                                {{ property_request.student.username }}
+                            </div>
+
+                            <p class="request-date">
+                                Submitted:
+                                {{ property_request.created_at|date:"d M Y, H:i" }}
+                            </p>
+
+                        </div>
+
+                        <span class="status {{ property_request.status|lower }}">
+                            {{ property_request.get_status_display }}
+                        </span>
+
+                    </div>
+
+                    <div class="property-info">
+
+                        <h4>
+                            {{ property_request.property.title }}
+                        </h4>
+
+                        <p>
+                            📍 {{ property_request.property.location }}
+                        </p>
+
+                        <p>
+                            💰 KSh {{ property_request.property.rent|floatformat:0 }} per month
+                        </p>
+
+                    </div>
+
+                    <div class="request-details">
+
+                        <div class="detail-item">
+
+                            <p>Request Type</p>
+
+                            <p>
+                                {{ property_request.get_request_type_display }}
+                            </p>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <p>Student</p>
+
+                            <p>
+                                {{ property_request.student.first_name|default:property_request.student.username }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <a
+                        href="{% url 'manage_request' property_request.id %}"
+                        class="manage-btn"
+                    >
+                        Manage Request
+                    </a>
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        📩
+                    </div>
+
+                    <h3>No Rental Requests Found</h3>
+
+                    <p>
+                        You don't have any requests matching your current
+                        search or filters. New student requests will
+                        appear here.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
+
+
+

@@ -1,0 +1,719 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Properties | CampusCrib</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #CBC1BF;
+            color: #312537;
+            min-height: 100vh;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 240px;
+            background: #312537;
+            color: white;
+            padding: 25px 15px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo h1 {
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #CC9AA1;
+        }
+
+        .logo p {
+            color: #CBC1BF;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #CBC1BF;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .nav a:hover {
+            background: #7E5867;
+            color: white;
+        }
+
+        .nav a.active {
+            background: #CC9AA1;
+            color: #312537;
+        }
+
+        .logout {
+            margin-top: auto;
+        }
+
+        .logout a {
+            display: block;
+            text-decoration: none;
+            text-align: center;
+            background: #7E5867;
+            color: white;
+            padding: 11px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            margin-left: 240px;
+            width: calc(100% - 240px);
+            padding: 28px 32px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .topbar h2 {
+            font-size: 24px;
+        }
+
+        .topbar p {
+            color: #7E5867;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 8px 13px;
+            border-radius: 30px;
+        }
+
+        .avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #CC9AA1;
+            color: #312537;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        .profile span {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* PAGE HEADING */
+        .page-heading {
+            background: linear-gradient(135deg, #312537, #7E5867);
+            color: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .page-heading h1 {
+            font-size: 23px;
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            font-size: 12px;
+            color: #E8DDE0;
+        }
+
+        .add-button {
+            text-decoration: none;
+            background: #3D4817;
+            color: white;
+            padding: 11px 16px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: 0.25s;
+        }
+
+        .add-button:hover {
+            background: #536322;
+        }
+
+        /* SEARCH AND FILTER */
+        .filter-section {
+            background: white;
+            padding: 17px;
+            border-radius: 12px;
+            margin-bottom: 23px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .search-input input,
+        .filter-section select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #D8CDCB;
+            border-radius: 7px;
+            outline: none;
+            color: #312537;
+            font-size: 12px;
+            background: white;
+        }
+
+        .search-input input:focus,
+        .filter-section select:focus {
+            border-color: #7E5867;
+        }
+
+        .filter-section select {
+            width: 180px;
+        }
+
+        .filter-button {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 7px;
+            background: #312537;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .filter-button:hover {
+            background: #7E5867;
+        }
+
+        /* PROPERTY COUNT */
+        .results-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 17px;
+            gap: 10px;
+        }
+
+        .results-heading h3 {
+            font-size: 17px;
+        }
+
+        .results-heading span {
+            color: #7E5867;
+            font-size: 12px;
+        }
+
+        /* PROPERTY GRID */
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 13px;
+            overflow: hidden;
+            border: 1px solid #E1D9D8;
+            box-shadow: 0 4px 12px rgba(49, 37, 55, 0.07);
+            transition: 0.25s;
+            min-width: 0;
+        }
+
+        .property-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 20px rgba(49, 37, 55, 0.13);
+        }
+
+        .property-image {
+            width: 100%;
+            height: 185px;
+            object-fit: cover;
+            display: block;
+            background: #E8E1E0;
+        }
+
+        .no-image {
+            width: 100%;
+            height: 185px;
+            background: #E8E1E0;
+            color: #7E5867;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+
+        .property-content {
+            padding: 16px;
+        }
+
+        .property-title {
+            font-size: 16px;
+            margin-bottom: 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .location {
+            color: #7E5867;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .property-type {
+            display: inline-block;
+            background: #F0E7E9;
+            color: #7E5867;
+            padding: 5px 8px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .property-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 13px;
+            border-bottom: 1px solid #E8E1E0;
+            color: #7E5867;
+            font-size: 11px;
+        }
+
+        .rent {
+            font-size: 17px;
+            font-weight: 800;
+            color: #312537;
+            margin: 13px 0;
+        }
+
+        .availability {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .available {
+            background: #E5E9D7;
+            color: #3D4817;
+        }
+
+        .unavailable {
+            background: #F0E2E5;
+            color: #7E5867;
+        }
+
+        /* ACTION BUTTONS */
+        .property-actions {
+            display: flex;
+            gap: 7px;
+            margin-top: 15px;
+        }
+
+        .property-actions a {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            padding: 9px 5px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .view-button {
+            background: #3D4817;
+            color: white;
+        }
+
+        .edit-button {
+            background: #CC9AA1;
+            color: #312537;
+        }
+
+        .delete-button {
+            background: #7E5867;
+            color: white;
+        }
+
+        .property-actions a:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            background: white;
+            padding: 55px 20px;
+            text-align: center;
+            border-radius: 13px;
+            grid-column: 1 / -1;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 9px;
+        }
+
+        .empty-state p {
+            color: #7E5867;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .empty-state a {
+            display: inline-block;
+            background: #3D4817;
+            color: white;
+            padding: 11px 17px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1100px) {
+            .property-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .dashboard {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 18px;
+            }
+
+            .logo {
+                margin-bottom: 18px;
+            }
+
+            .nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav a {
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+
+            .logout {
+                margin-top: 15px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px 14px;
+            }
+
+            .topbar h2 {
+                font-size: 20px;
+            }
+
+            .profile span {
+                display: none;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .page-heading h1 {
+                font-size: 20px;
+            }
+
+            .filter-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-input,
+            .filter-section select {
+                width: 100%;
+            }
+
+            .property-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>Campus<span>Crib</span></h1>
+            <p>Landlord Portal</p>
+        </div>
+
+        <nav class="nav">
+            <a href="{% url 'landlord_dashboard' %}">🏠 Dashboard</a>
+            <a href="{% url 'add_property' %}">➕ Add Property</a>
+            <a href="{% url 'my_properties' %}" class="active">🏢 My Properties</a>
+            <a href="{% url 'rental_requests' %}">📩 Rental Requests</a>
+            <a href="{% url 'landlord_profile' %}">👤 My Profile</a>
+        </nav>
+
+        <div class="logout">
+            <a href="{% url 'logout' %}">🚪 Logout</a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h2>My Properties</h2>
+                <p>View and manage all your accommodation listings.</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <span>{{ request.user.username }}</span>
+            </div>
+        </div>
+
+        <section class="page-heading">
+            <div>
+                <h1>Manage Your Properties 🏠</h1>
+                <p>Keep your listings updated and manage your accommodation.</p>
+            </div>
+
+            <a href="{% url 'add_property' %}" class="add-button">
+                + Add New Property
+            </a>
+        </section>
+
+        <form method="GET" class="filter-section">
+
+            <div class="search-input">
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search by property name or location..."
+                    value="{{ search_query }}"
+                >
+            </div>
+
+            <select name="availability">
+                <option value="all" {% if availability == 'all' %}selected{% endif %}>
+                    All Properties
+                </option>
+
+                <option value="available" {% if availability == 'available' %}selected{% endif %}>
+                    Available
+                </option>
+
+                <option value="unavailable" {% if availability == 'unavailable' %}selected{% endif %}>
+                    Unavailable
+                </option>
+            </select>
+
+            <button type="submit" class="filter-button">
+                Search / Filter
+            </button>
+
+        </form>
+
+        <div class="results-heading">
+            <h3>Your Listings</h3>
+            <span>{{ total_properties }} properties found</span>
+        </div>
+
+        <section class="property-grid">
+
+            {% for property in properties %}
+
+                <article class="property-card">
+
+                    {% with first_image=property.images.first %}
+
+                        {% if first_image %}
+                            <img
+                                src="{{ first_image.image.url }}"
+                                alt="{{ property.title }}"
+                                class="property-image"
+                            >
+                        {% else %}
+                            <div class="no-image">
+                                No property image available
+                            </div>
+                        {% endif %}
+
+                    {% endwith %}
+
+                    <div class="property-content">
+
+                        <h3 class="property-title">
+                            {{ property.title }}
+                        </h3>
+
+                        <p class="location">
+                            📍 {{ property.location }}
+                        </p>
+
+                        <span class="property-type">
+                            {{ property.get_house_type_display }}
+                        </span>
+
+                        <div class="property-info">
+
+                            <span>
+                                🛏️ {{ property.bedrooms }} Bedrooms
+                            </span>
+
+                            <span>
+                                🛌 {{ property.number_of_beds }} Beds
+                            </span>
+
+                        </div>
+
+                        <p class="rent">
+                            KSh {{ property.rent }}
+                            <small style="font-size: 10px; font-weight: 500;">/ month</small>
+                        </p>
+
+                        {% if property.is_available %}
+                            <span class="availability available">
+                                ● Available
+                            </span>
+                        {% else %}
+                            <span class="availability unavailable">
+                                ● Unavailable
+                            </span>
+                        {% endif %}
+
+                        <div class="property-actions">
+
+                            <a
+                                href="{% url 'property_detail' property.id %}"
+                                class="view-button"
+                            >
+                                View
+                            </a>
+
+                            <a
+                                href="{% url 'edit_property' property.id %}"
+                                class="edit-button"
+                            >
+                                Edit
+                            </a>
+
+                            <a
+                                href="{% url 'delete_property' property.id %}"
+                                class="delete-button"
+                            >
+                                Delete
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty-state">
+                    <h3>No Properties Found</h3>
+
+                    {% if search_query or availability != 'all' %}
+                        <p>No listings match your search or selected filter.</p>
+                    {% else %}
+                        <p>You haven't added any properties yet. Start by creating your first listing.</p>
+                    {% endif %}
+
+                    <a href="{% url 'add_property' %}">
+                        + Add Your First Property
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
