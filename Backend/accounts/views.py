@@ -1,17 +1,17 @@
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import render, redirect, get_object_or_404  # noqa: I001
 from django.contrib.auth import get_user_model
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db.models import Q
 from django.http import JsonResponse
-from django.views.decorators.csrf import ensure_csrf_cookie, csrf_protect
+from django.views.decorators.csrf import ensure_csrf_cookie, csrf_protect  # noqa: F401
 from django.views.decorators.http import require_POST
-from django.middleware.csrf import get_token
+from django.middleware.csrf import get_token  # noqa: F401
 
 from .forms import StudentRegistrationForm, LandlordProfileForm
 from properties.models import Property
-from requests.models import PropertyRequest
+from requests.models import PropertyRequest  # pyright: ignore[reportMissingModuleSource]
 from .models import Notification
 
 
